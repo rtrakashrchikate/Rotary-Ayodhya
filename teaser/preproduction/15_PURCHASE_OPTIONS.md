@@ -1,4 +1,4 @@
-# 15 · Higgsfield purchase options (awaiting the client's authorisation)
+# 15 · Higgsfield purchase options (SUSPENDED 4 Dec, decision D19: see `../studio/OPEN_SOURCE_STUDIO.md`)
 
 Prices are from Higgsfield's `show_plans_and_credits`, fetched 2026-12-04 05:58 UTC and marked valid until 2026-12-08.
 Credit costs are from `estimate_*_cost` quotes taken the same day. Balance: 8.03 credits (Lite plan). **Nothing has been bought or generated.**

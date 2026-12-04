@@ -11,6 +11,7 @@ organised by the Rotary Club of Pune Deccan Gymkhana for its ₹2.50 Cr charitab
 | `PRODUCTION_PLAN.md` | Phases, gates, deliverables, budget, decisions awaiting approval |
 | `API_INTEGRATIONS.md` | Each tool, how it is reached (API, MCP or manual), credentials needed |
 | `research/TECHNOLOGY_COMPARISON.md` | Sourced comparison of generation, voice, music and finishing tools |
+| `studio/OPEN_SOURCE_STUDIO.md` | Open-source studio review (Freefield + ComfyUI), GPU costs, scenarios A/B/C, bake-off plan; tools in `studio/tools` |
 | `documentation/ASSET_INVENTORY.md` | Every supplied file, what it shows, how it can be used |
 | `creative/DECISIONS.md` | Dated creative decisions by the executive creative director |
 

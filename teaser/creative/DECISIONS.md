@@ -29,6 +29,13 @@ Owner: executive-creative-director. Newest first. A decision is final only when 
 | D16 | The 800-credit figure is a proposed test budget, not a ceiling; a larger plan may be presented with justification. No purchase or paid generation without explicit approval |
 | D17 | Script A is not replaced automatically; the director's cut is evaluated with it and one final script recommended, alternatives retained; the human Marathi reviewer approves the final |
 
+## Decided by the user (executive approval and strategic update, 4 Dec 2026)
+
+| # | Decision |
+| --- | --- |
+| D18 | Creative decisions frozen: Concept 1, the 15-beat structure, the first 15 s, carved eye to living eyes at 00:56, Ram on the terrace, the renunciation, three gold-to-life transformations, the sound direction, the golden proscenium reveal, the Marathi narration direction (subject to human review) and all cultural safeguards. Reopen only for a substantial creative or technical reason |
+| D19 | **Higgsfield purchase suspended.** Investigate an open-source, self-hosted studio for the whole 15-video campaign first (`studio/OPEN_SOURCE_STUDIO.md`). No GPU time, subscription or API credit without explicit authorisation |
+
 ## Recommended at Gate 1b, awaiting the user (see `preproduction/12_APPROVAL_CHECKLIST.md`)
 
 | # | Recommendation | Source |
