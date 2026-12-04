@@ -14,10 +14,10 @@ const fontCss = `
 
 // [file, start s, length s, clip offset s]
 const SHOTS: [string, number, number, number][] = [
-  ["proof/wall.mp4", 0, 2.75, 0.5],
-  ["proof/eye.mp4", 2.5, 3.25, 0.4],
-  ["proof/relief.mp4", 5.5, 3.75, 0.6],
-  ["proof/ram.mp4", 9.0, 2.75, 1.0],
+  ["proof/wall.mp4", 0, 2.75, 0],
+  ["proof/eye.mp4", 2.5, 3.25, 0],
+  ["proof/relief.mp4", 5.5, 3.75, 0],
+  ["proof/ram.mp4", 9.0, 2.75, 0],
 ];
 const XFADE = 0.25;
 

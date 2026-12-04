@@ -1,0 +1,6 @@
+# generated media stays out of the public repository
+review/**/*.mp4
+review/**/*.png
+review/**/*.jpg
+review/**/*.zip
+proof/out/

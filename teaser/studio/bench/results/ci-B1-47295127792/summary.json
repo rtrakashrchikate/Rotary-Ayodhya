@@ -1,0 +1,12 @@
+{
+  "run_id": "ci-B1-47295127792",
+  "gpu": "L40S",
+  "gpu_seconds": 248,
+  "usd_estimate": 0.18,
+  "budget_usd": 0.967,
+  "stopped": null,
+  "ok": 20,
+  "failed": 0,
+  "skipped": [],
+  "missing_models": {}
+}
