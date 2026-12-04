@@ -7,3 +7,5 @@ results/**/*.jpg
 results/**/*.webp
 results/**/*.wav
 results/**/*.flac
+results/**/modal_*.txt
+results/**/modal.log
