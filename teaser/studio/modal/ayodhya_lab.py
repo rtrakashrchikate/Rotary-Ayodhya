@@ -60,6 +60,8 @@ HARD_TIMEOUT_S = max(600, min(budget.hard_timeout_s(BUDGET_USD, GPU), 4 * 3600))
 
 app = modal.App("ayodhya-lab")
 lab_volume = modal.Volume.from_name("ayodhya-lab", create_if_missing=True)
+# the Apache-2.0 models are not gated; only FLUX 3 Klein and LTX-2.5 need the "huggingface" secret (AYODHYA_HF=1)
+FETCH_SECRETS = [hf_secret] if os.environ.get("AYODHYA_HF", "0") == "1" else []
 image = (build_image()
          .add_local_dir(STUDIO / "apps", "/ayodhya/apps")
          .add_local_file(HERE / "budget.py", "/root/budget.py"))
@@ -85,7 +87,7 @@ def _missing(models: list[dict]) -> dict[str, str]:
     return out
 
 
-@app.function(image=image, volumes={"/models": models_volume}, secrets=[hf_secret],
+@app.function(image=image, volumes={"/models": models_volume}, secrets=FETCH_SECRETS,
               cpu=budget.FETCH_CPU_CORES, memory=budget.FETCH_MEM_GIB * 1024, timeout=3 * 3600, retries=0,
               max_containers=1)
 def fetch(cases: list[dict]) -> dict:
