@@ -11,7 +11,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      FREEFIELD_DIR: ${{ runner.temp }}/freefield
       AYODHYA_GPU: L40S
       AYODHYA_BUDGET_USD: '0.65'
       AYODHYA_TOTAL_CAP_USD: '0.65'
@@ -23,6 +22,8 @@ jobs:
           set -euo pipefail
           git clone --quiet --no-checkout https://github.com/rtrakashrchikate/Rotary-Ayodhya.git studio
           git -C studio checkout --quiet --detach f2e6903b24561207a2d26710310c117db39860f0
+          FREEFIELD_DIR="$RUNNER_TEMP/freefield"
+          echo "FREEFIELD_DIR=$FREEFIELD_DIR" >> "$GITHUB_ENV"
           git clone --quiet --no-checkout https://github.com/neuregex/freefield.git "$FREEFIELD_DIR"
           git -C "$FREEFIELD_DIR" checkout --quiet --detach b9540bc7e65c17efa1d3a0a68fc931fd544e5ccb
           python3 -m venv "$RUNNER_TEMP/modal-venv"
