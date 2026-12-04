@@ -1,7 +1,7 @@
 # GATE 1 — Creative development: अयोध्या, 90-second vertical teaser
 
 Version 1 · 4 December 2026 · Executive Creative Director
-Status: **proposal for approval, revised after the cultural review** (`quality-control/cultural-review/GATE1_REVIEW.md`). Nothing here is an approved fact. Facts come only from
+Status: **Concept 1 approved 4 Dec 2026 (D11); pre-production continues in `preproduction/`.** Earlier status: proposal for approval, revised after the cultural review (`quality-control/cultural-review/GATE1_REVIEW.md`). Nothing here is an approved fact. Facts come only from
 `teaser/EVENT_FACTS.md`. Lines marked **[G1]** depend on the director confirming what the play means
 by "दोन दीपोत्सव".
 
@@ -217,6 +217,8 @@ Why it gives the strongest cinematic result:
 
 ## 4. Recommended 90-second structure (Concept 1)
 
+> **Superseded at Gate 1b (4 Dec 2026)** by `preproduction/02_SCREENPLAY_90S.md` and the validated manifest `preproduction/data/shots.json`. Kept for the record.
+
 | Time | Sequence | Picture | Sound and voice (Script A) |
 | --- | --- | --- | --- |
 | 00:00–00:08 | **Diya and wall** | Void, stars, diya flame; shankh; light reveals embossed gold; crane up the relief wall | Drone, breath, shankh. A1 at 0:04 |
@@ -252,8 +254,10 @@ Credits and event card content come only from EVENT_FACTS.md and only fields mar
   Valmiki the bow is Vishnu's, given by Agastya) and quiver. Two costume states, never mixed in one
   sequence: royal (silk, gold ornaments, crown) and forest exile (bark-cloth valkala, jata, no crown,
   no rudraksha).
-- **Sita:** grace and strength; in Valmiki she keeps yellow silk and her real ornaments in the forest
-  (Sundara Kanda 5.15.21), so the forest state is yellow silk with real gold ornaments, not ochre cotton.
+- **Sita:** *Corrected at Gate 1b.* Valmiki 5.15.21 describes Sita **in captivity in Lanka**, in one soiled
+  yellow garment **without ornaments**; it is not a source for her forest costume. Three states, with
+  citations, are in `preproduction/05_CHARACTER_DESIGN.md`: royal (silk, 2.37.9), forest exile (yellow/gold silk
+  with real ornaments: 2.39.15–17, Anasuya's gifts 2.118.18–21), captivity (5.15.21).
 - **Lakshman:** fair complexion per tradition (Ramcharitmanas), bow, alert stance, always slightly behind Ram.
 - **Hanuman:** vanara form, golden-orange hue, mace (gada, a later iconographic tradition), devotion
   in posture; never cartoon-like and never the stylised "angry Hanuman" graphic.
@@ -277,7 +281,7 @@ Credits and event card content come only from EVENT_FACTS.md and only fields mar
 | Stone | Warm sandstone | #B08A5E |
 
 **Light:** one motivated source per sequence. The diya is a warm key from below; the moon is a cool
-rim from above. Dawn and dusk only for the living world, never flat noon. Volumetric haze, sparingly.
+rim from above. ~~Dawn and dusk only for the living world, never flat noon.~~ *Withdrawn at Gate 1b (D13): lighting serves the narrative.* Volumetric haze, sparingly.
 
 **Lenses (expressed in full-frame terms for prompts):** 100 mm macro for relief detail; 14–24 mm low
 angle for monuments; 35 mm for characters in space; 85–135 mm for faces, hands and the bow.
@@ -379,6 +383,8 @@ Narration total ≈ 32 s.
 
 ## 8. First 15 seconds — shot by shot (Concept 1, 9:16)
 
+> **Superseded at Gate 1b** by `preproduction/03_STORYBOARD_SPEC.md` (S01–S04) and `preproduction/04_ANIMATIC_15S_PLAN.md`.
+
 | Shot | Time | Frame (9:16) | Camera and lens | Light | Action | Sound | Model / method |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **S01 "Void"** | 0:00–0:03 | Midnight-blue void; a few faint stars; a single diya in the lower third, centre, tiny | Locked; 100 mm macro feel, deep focus on the flame | The flame is the only light | Flame breathes; a mote of gold dust drifts up | Low drone; a slow breath; silence otherwise | Kling 4.0 image-to-video from a 4K keyframe (Nano Banana Pro); or composited in Remotion over a real-flame plate |
@@ -414,6 +420,8 @@ claims until our tests prove them**.
 ---
 
 ## 10. The 800-credit proof-of-concept plan
+
+> **Superseded at Gate 1b** by `preproduction/10_POC_BUDGET.md`. This version contained an error: batch A4 listed 44 images at 2–4 credits each but allocated 48 credits (44 images would cost 88–176). The corrected plan counts billed jobs only.
 
 **Budget rule:** plan about 570 credits, hold about 230 (29 %) in reserve for retakes. Every batch is
 quoted again immediately before it runs, and its actual cost is logged in

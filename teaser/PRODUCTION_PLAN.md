@@ -38,7 +38,7 @@ Character + environment sheets (Nano Banana Pro) ─► LOCK ─► Keyframes pe
 | 8 | Finishing | 4K (native for heroes, upscale for the rest), grade, titles, mix | QA full pass | upscale credits |
 | 9 | Versions and delivery | All deliverables in §5 | **You** | none |
 
-## 3. Proposed shape of the 90 seconds (superseded by `creative/GATE1_CREATIVE_DEVELOPMENT.md` §4)
+## 3. Proposed shape of the 90 seconds (superseded by `preproduction/02_SCREENPLAY_90S.md` and `preproduction/data/shots.json`)
 
 | Time | Beat | What the audience feels |
 | --- | --- | --- |
@@ -88,7 +88,11 @@ Decision G1.
 | Professional Marathi voice artist | studio quote needed |
 | Live instrument overdubs (optional) | musician quotes needed |
 
-## 7. Decisions for you
+## 7. Schedule and decisions
+
+Schedule and dependency map: `preproduction/14_SCHEDULE_DEPENDENCIES.md`. Test budget: `preproduction/10_POC_BUDGET.md`.
+
+### Decisions for you
 
 The prioritised list is in the chat reply of 4 Dec 2026 and is copied to `creative/DECISIONS.md`
 once answered.

@@ -1,0 +1,337 @@
+{
+ "final": [
+  {
+   "id": "F1",
+   "start": 3.7,
+   "slot_s": 2.8,
+   "text": "काळाच्या पलीकडे…",
+   "pron": "kāḷācyā palīkaḍe…",
+   "meaning": "Beyond time…",
+   "delivery": "Low, slow, almost a whisper; the wall appears"
+  },
+  {
+   "id": "F2",
+   "start": 6.7,
+   "slot_s": 3.4,
+   "text": "एक गाथा… जागी होते.",
+   "pron": "ek gāthā… jāgī hote.",
+   "meaning": "A saga… awakens.",
+   "delivery": "Warm; land 'jāgī' as the gold turns to water"
+  },
+  {
+   "id": "F3",
+   "start": 10.6,
+   "slot_s": 4.4,
+   "text": "एका नगरीची… एका युगाची…",
+   "pron": "ekā nagarīcī… ekā yugācī…",
+   "meaning": "…of a city… of an age…",
+   "delivery": "Opening up with the crane; breath after each phrase"
+  },
+  {
+   "id": "F4",
+   "start": 16.0,
+   "slot_s": 2.5,
+   "text": "त्यागाची…",
+   "pron": "tyāgācī…",
+   "meaning": "…of sacrifice…",
+   "delivery": "Quiet, after the silence cut"
+  },
+  {
+   "id": "F5",
+   "start": 21.6,
+   "slot_s": 2.5,
+   "text": "निष्ठेची…",
+   "pron": "niṣṭhecī…",
+   "meaning": "…of loyalty…",
+   "delivery": "Tender"
+  },
+  {
+   "id": "F6",
+   "start": 25.4,
+   "slot_s": 2.3,
+   "text": "आणि मर्यादेची.",
+   "pron": "āṇi maryādecī.",
+   "meaning": "…and of the bounds of dharma.",
+   "delivery": "Firm full stop as the line is drawn"
+  },
+  {
+   "id": "F7",
+   "start": 27.9,
+   "slot_s": 5.9,
+   "text": "जेव्हा अधर्माने… मर्यादा ओलांडल्या…",
+   "pron": "jevhā adharmāne… maryādā olāṃḍalyā…",
+   "meaning": "When adharma crossed those bounds…",
+   "delivery": "Darker, slower; let the sound drain under it"
+  },
+  {
+   "id": "F8",
+   "start": 33.8,
+   "slot_s": 3.5,
+   "text": "रामो विग्रहवान् धर्मः",
+   "pron": "rāmo vigrahavān dharmaḥ",
+   "meaning": "Ram is dharma embodied (Valmiki, Aranya Kanda 3.37.13)",
+   "delivery": "Choir whisper, keep the visarga"
+  },
+  {
+   "id": "F9",
+   "start": 45.6,
+   "slot_s": 5.3,
+   "text": "तेव्हा धर्म… धनुष्य घेऊन उभा ठाकला.",
+   "pron": "tevhā dharma… dhanuṣya gheūn ubhā ṭhākalā.",
+   "meaning": "Then dharma… took up the bow and stood forth.",
+   "delivery": "Rising; 'ṭhākalā' lands on the release at 50.5"
+  },
+  {
+   "id": "F10",
+   "start": 56.3,
+   "slot_s": 6.6,
+   "text": "युगे लोटली… पण त्या गाथेचे तेज… मावळले नाही.",
+   "pron": "yuge loṭalī… paṇ tyā gāthece tej… māvaḷale nāhī.",
+   "meaning": "Ages passed… but the radiance of that saga… never set.",
+   "delivery": "Hushed awe over the eyes, then warmth over the lamps"
+  },
+  {
+   "id": "F11",
+   "start": 78.8,
+   "slot_s": 3.7,
+   "text": "ती गाथा… आता रंगमंचावर.",
+   "pron": "tī gāthā… ātā raṃgamaṃcāvar.",
+   "meaning": "That saga… now on stage.",
+   "delivery": "Revelation, a smile in the voice"
+  },
+  {
+   "id": "F12",
+   "start": 85.4,
+   "slot_s": 3.0,
+   "text": "पुणेकरांनो… सज्ज व्हा!",
+   "pron": "puṇekarāṃno… sajja vhā!",
+   "meaning": "People of Pune… be ready!",
+   "delivery": "The only raised line; poster line verbatim"
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "F3-alt",
+   "text": "ही गाथा… एका नगरीची… एका युगाची…",
+   "note": "Marathi director's repetition; needs ~6 s, so it only fits if the silence cut moves later"
+  },
+  {
+   "id": "F2-alt",
+   "text": "एक गाथा… आजही जिवंत आहे.",
+   "note": "Producer's line; uses आजही (keep it once only)"
+  },
+  {
+   "id": "F9-alt1",
+   "text": "तेव्हा धर्म… धनुष्य घेऊन उभा राहिला.",
+   "note": "Producer's verb; ECD's preference"
+  },
+  {
+   "id": "F9-alt2",
+   "text": "तेव्हा एका धनुष्याने… युगाची दिशा बदलली.",
+   "note": "Script A's A7; avoids any party-symbol echo"
+  },
+  {
+   "id": "F10-alt",
+   "text": "युगे लोटली… पण त्या गाथेचे तेज… आजही मावळले नाही.",
+   "note": "Adds आजही; pulls toward 'today' (G1 sensitivity)"
+  },
+  {
+   "id": "F11-alt",
+   "text": "ती गाथा… आता रंगमंचावर अवतरते.",
+   "note": "Full verb, if the elliptical line feels unfinished"
+  }
+ ],
+ "changes": [
+  [
+   "धनुष्यबाण → धनुष्य",
+   "Shiv Sena election symbol in everyday Marathi usage; flagged independently by the Marathi, cultural and creative reviews"
+  ],
+  [
+   "'अनुभवा तो इतिहास…' removed",
+   "No authorised description calls the play इतिहास; in modern Marathi it means documented history and, given the promo's later eras, would read as presenting the 2024 events as history (no reference approved). Replaced by 'ती गाथा… आता रंगमंचावर.' on the proscenium reveal"
+  ],
+  [
+   "आजही used at most once",
+   "Two parallel 'आजही … आहे' lines weakened each other and pulled toward 'today'"
+  ],
+  [
+   "'ही गाथा' repeated in F3",
+   "The genitive chain hung on a noun spoken seconds earlier"
+  ],
+  [
+   "'तेज… अढळ' → 'तेज… मावळले नाही'",
+   "अढळ (immovable) pairs awkwardly with radiance; a light that 'never set'"
+  ],
+  [
+   "No narration 63.8–78.3",
+   "The lamps and the title belong to music and picture"
+  ],
+  [
+   "Sound director's nudges",
+   "Lines moved 0.1–1.2 s so none talks over the 15.0 silence cut, the 50.5 hit, the 62.4 shehnai entry or the title; 'ठाकला' (hard ṭh, k) lands on the bow release; F3 trimmed because F2 has just said गाथा"
+  ]
+ ],
+ "versions": {
+  "original_script_a": [
+   {
+    "id": "A1",
+    "text": "काळाच्या भिंतीवर… एक कथा कोरलेली आहे.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A2",
+    "text": "सोन्याहून तेजस्वी… आणि दगडाहून अढळ.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A3",
+    "text": "ही कथा आहे… एका नगरीची.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A4",
+    "text": "जिथे धर्माला मानवी रूप मिळाले.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A5",
+    "text": "*(choir, Sanskrit)* रामो विग्रहवान् धर्मः",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A6",
+    "text": "जेव्हा अधर्माचा अंधार दाटला…",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A7",
+    "text": "तेव्हा एका धनुष्याने… युगाची दिशा बदलली.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A8",
+    "text": "दोन दीपोत्सव… शतकानुशतकांचा प्रवास.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A8-alt",
+    "text": "एक ज्योत… जी युगानुयुगे तेवत राहिली.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A9",
+    "text": "आता ही कथा… जिवंत होणार आहे.",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   },
+   {
+    "id": "A10",
+    "text": "पुणेकरांनो… सज्ज व्हा!",
+    "source": "GATE1 script draft v2 (after cultural review)"
+   }
+  ],
+  "directors_cut": [
+   {
+    "id": "DC1",
+    "time": "00:02",
+    "text": "काळाच्या पलीकडे…"
+   },
+   {
+    "id": "DC2",
+    "time": "00:07",
+    "text": "एक गाथा आजही जिवंत आहे."
+   },
+   {
+    "id": "DC3",
+    "time": "00:15",
+    "text": "एका नगरीची… एका युगाची…"
+   },
+   {
+    "id": "DC4",
+    "time": "00:22",
+    "text": "त्यागाची… निष्ठेची… आणि मर्यादेची."
+   },
+   {
+    "id": "DC5",
+    "time": "00:30",
+    "text": "रामो विग्रहवान् धर्मः।"
+   },
+   {
+    "id": "DC6",
+    "time": "00:40",
+    "text": "जेव्हा अधर्माने मर्यादा ओलांडल्या…"
+   },
+   {
+    "id": "DC7",
+    "time": "00:46",
+    "text": "तेव्हा धर्म धनुष्यबाण घेऊन उभा राहिला."
+   },
+   {
+    "id": "DC8",
+    "time": "00:57",
+    "text": "युगे लोटली… पण त्या गाथेचे तेज आजही अढळ आहे."
+   },
+   {
+    "id": "DC9",
+    "time": "01:07",
+    "text": "आता… अनुभवा तो इतिहास, ती गाथा, ते महानाट्य."
+   },
+   {
+    "id": "DC10",
+    "time": "01:20",
+    "text": "पुणेकरांनो… सज्ज व्हा!"
+   }
+  ],
+  "marathi_director_v3": [
+   {
+    "id": "A3-01",
+    "text": "काळाच्या पलीकडे…",
+    "source": "Producer director's cut line 1 (unchanged)"
+   },
+   {
+    "id": "A3-02",
+    "text": "एक गाथा… आजही जिवंत आहे.",
+    "source": "Producer director's cut line 2 (pause added)"
+   },
+   {
+    "id": "A3-03",
+    "text": "ही गाथा… एका नगरीची… एका युगाची…",
+    "source": "Producer line 3, head noun restated"
+   },
+   {
+    "id": "A3-04",
+    "text": "त्यागाची… निष्ठेची… आणि मर्यादेची.",
+    "source": "Producer director's cut line 4 (unchanged)"
+   },
+   {
+    "id": "A3-05",
+    "text": "रामो विग्रहवान् धर्मः",
+    "source": "Valmiki Ramayana, Aranya Kanda 3.37.13 (choir)"
+   },
+   {
+    "id": "A3-06",
+    "text": "जेव्हा अधर्माने… मर्यादा ओलांडल्या…",
+    "source": "Producer director's cut line 6 (unchanged)"
+   },
+   {
+    "id": "A3-07",
+    "text": "तेव्हा धर्म… धनुष्य घेऊन उभा ठाकला.",
+    "source": "Producer line 7, धनुष्यबाण and उभा राहिला replaced"
+   },
+   {
+    "id": "A3-08",
+    "text": "युगे लोटली… पण त्या गाथेचे तेज… मावळले नाही.",
+    "source": "Producer line 8, second आजही and अढळ removed"
+   },
+   {
+    "id": "A3-09",
+    "text": "आता… अनुभवा ते महानाट्य…",
+    "source": "Producer line 9, इतिहास and गाथा removed; title completes the line"
+   },
+   {
+    "id": "A3-10",
+    "text": "पुणेकरांनो, सज्ज व्हा!",
+    "source": "Poster 2 (verbatim)"
+   }
+  ]
+ }
+}

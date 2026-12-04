@@ -1,0 +1,787 @@
+{
+ "title": "अयोध्या — 90 s vertical teaser",
+ "version": "Gate 1b, 4 Dec 2026",
+ "length_s": 90.0,
+ "aspect": "9:16",
+ "fps": 24,
+ "max_relief_to_life": 3,
+ "opening_s": 15,
+ "vo_syllables_per_s": 3.0,
+ "vo_pause_s": 0.45,
+ "card_min_s": 2.0,
+ "card_s_per_word": 0.35,
+ "safe_zone_px": {
+  "frame": [
+   1080,
+   1920
+  ],
+  "top": 220,
+  "bottom": 420
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 2.5,
+   "sequence": "1 Darshan",
+   "picture": "Extreme macro: Shri Ram's carved gold eye, gaze lowered and half-closed, never into the lens. A flame reflection travels slowly across the sculpted lid and iris; the carving itself never moves.",
+   "purpose": "Hook: the sacred gaze; plants the eye that answers at 0:56",
+   "contrast": "Silence vs one bronze tone; intimate",
+   "camera": "Locked 100 mm macro, focus breathes 2 %",
+   "light": "Diya key from below-left; everything else black",
+   "transition_in": "Opens on the image (no fade)",
+   "audio": "Sub-bass bronze tone, rising metallic resonance; no music",
+   "method": "Local: 4K still (Nano Banana Pro) + animated specular reflection in Remotion; compare Kling 4.0 4 s",
+   "tests": [
+    "T7"
+   ],
+   "poc": "T7 local route + generated comparison",
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E1"
+  },
+  {
+   "id": "S02",
+   "start": 2.5,
+   "end": 6.0,
+   "sequence": "2 The wall",
+   "picture": "Pull back from the eye to the colossal wall of antique gold relief: tiers of the Ramayana in procession, a single diya tiny at its foot for scale.",
+   "purpose": "\"This is an epic\": scale",
+   "contrast": "Detail vs colossus",
+   "camera": "Continuous pull-back and slight rise, 24 mm feel at the end",
+   "light": "Diya from below, cold moon rim from above; gold dust only in the diya's beam",
+   "transition_in": "Continuous from S01",
+   "audio": "SHANKH on 2.5; gong-like tail; VO F1 at 3.5",
+   "method": "Kling 4.0 i2v start = eye still, end = wall still (6 s, trimmed)",
+   "tests": [
+    "T7"
+   ],
+   "poc": "T7 generated",
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E1"
+  },
+  {
+   "id": "S03",
+   "start": 6.0,
+   "end": 10.0,
+   "sequence": "3 Sarayu wakes",
+   "picture": "Macro on the carved Sarayu with a carved boat; a front of warmth crosses the metal and the gold ripples soften into real water; the camera dips through the surface. RELIEF-TO-LIFE #1.",
+   "purpose": "Sets the rule: the carving is alive",
+   "contrast": "Stillness vs movement",
+   "camera": "Near-static macro, then a slow dip through the water surface",
+   "light": "Moonlight on gold becomes moonlight on water",
+   "transition_in": "Hard cut on the shankh's tail",
+   "audio": "Metallic ring dissolves into lapping water; VO F2 at 6.5",
+   "method": "Kling 4.0 first+last frame vs Seedance 2.5 omni (draft then final)",
+   "tests": [
+    "T1"
+   ],
+   "poc": "T1",
+   "relief_to_life": true,
+   "characters": [],
+   "environment": "E1/E2"
+  },
+  {
+   "id": "S04",
+   "start": 10.0,
+   "end": 15.0,
+   "sequence": "4 Ayodhya",
+   "picture": "Hidden cut inside the water; rising crane out of the Sarayu at first light to reveal ancient Ayodhya on its terrace — gateways, palaces, gardens, banners with an abstract sun. On the highest terrace, one tiny figure seen from behind, bow on the shoulder: Shri Ram.",
+   "purpose": "The world worth defending; Ram present but tiny",
+   "contrast": "Colossal city vs one figure",
+   "camera": "Rising crane, 14–24 mm feel, ends wide and still",
+   "light": "First dawn: blue to gold",
+   "transition_in": "Hidden cut in the water",
+   "audio": "Strings and the first shehnai phrase (level 3); temple bells far off; VO F3 at 10.0",
+   "method": "Kling 4.0 start frame (release 1); Veo 3.1 comparison (release 2)",
+   "tests": [
+    "T3"
+   ],
+   "poc": "T3 (Kling in release 1)",
+   "relief_to_life": false,
+   "characters": [
+    "Ram (tiny, from behind)"
+   ],
+   "environment": "E3"
+  },
+  {
+   "id": "S05",
+   "start": 15.0,
+   "end": 17.0,
+   "sequence": "5 त्याग",
+   "picture": "Insert: Ram's dark hands lay the royal ornaments on a stone step, one by one.",
+   "purpose": "Sacrifice — the first value and the first wound",
+   "contrast": "Gold vs bark-cloth; music cuts out",
+   "camera": "Locked, symmetrical top-down 85 mm",
+   "light": "Hard white shadowless midday",
+   "transition_in": "SILENCE CUT: bells stop dead",
+   "audio": "Only metal touching stone; VO F4 at 16.0",
+   "method": "Kling 4.0 references + keyframe",
+   "tests": [
+    "T2"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Ram (hands)"
+   ],
+   "environment": "E3"
+  },
+  {
+   "id": "S06",
+   "start": 17.0,
+   "end": 20.0,
+   "sequence": "5 त्याग",
+   "picture": "Three figures from behind — Ram, Sita, Lakshman in exile dress (bark overlay on Sita's silk at the departure) — walk out through the vast city gate.",
+   "purpose": "Exile begins",
+   "contrast": "Tiny figures vs vast gate",
+   "camera": "Locked wide, gate fills the vertical frame",
+   "light": "Hard midday",
+   "transition_in": "Cut",
+   "audio": "Wind only",
+   "method": "Kling 4.0 references (sheets) + keyframe",
+   "tests": [
+    "T2"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Ram",
+    "Sita",
+    "Lakshman"
+   ],
+   "environment": "E3"
+  },
+  {
+   "id": "S07",
+   "start": 20.0,
+   "end": 24.0,
+   "sequence": "6 निष्ठा",
+   "picture": "Forest: Sita in yellow silk with real ornaments in dappled light; Lakshman on guard nearby, bow lowered.",
+   "purpose": "Loyalty and grace",
+   "contrast": "Sacred beauty, calm",
+   "camera": "Slow drift, 35 mm",
+   "light": "Green-gold dapple",
+   "transition_in": "SHADOW WIPE: the gate's shadow sweeps across and opens as canopy",
+   "audio": "Bansuri, forest; VO F5 at 21.5",
+   "method": "Kling 4.0 references",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Sita",
+    "Lakshman"
+   ],
+   "environment": "E4"
+  },
+  {
+   "id": "S08",
+   "start": 24.0,
+   "end": 25.5,
+   "sequence": "6 निष्ठा",
+   "picture": "Between the trees for 1.5 s: a golden deer — the only gold in the living world, and it is a lie (Aranya Kanda).",
+   "purpose": "The first threat",
+   "contrast": "Beauty vs deceit",
+   "camera": "Long lens 135 mm, through foliage",
+   "light": "Dapple turning to dusk",
+   "transition_in": "Cut",
+   "audio": "A single wrong-sounding chime",
+   "method": "Kling 4.0 t2v/i2v",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E4"
+  },
+  {
+   "id": "S09",
+   "start": 25.5,
+   "end": 27.0,
+   "sequence": "6 निष्ठा",
+   "picture": "Lakshman draws a line in the earth with an arrow tip (tradition: the Lakshman-rekha, not in Valmiki — labelled).",
+   "purpose": "The boundary — मर्यादा made visible",
+   "contrast": "Stillness, tension",
+   "camera": "Ground level, 50 mm",
+   "light": "Dusk",
+   "transition_in": "Cut",
+   "audio": "VO F6 at 25.0",
+   "method": "Kling 4.0",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Lakshman"
+   ],
+   "environment": "E4"
+  },
+  {
+   "id": "S10",
+   "start": 27.0,
+   "end": 33.0,
+   "sequence": "7 The line crossed",
+   "picture": "Ground level: the faintly glowing line. A shadow of smoke with one firelit ornament (not a body, not dark skin) crosses it. Sita's diya is blown out.",
+   "purpose": "Transgression: मर्यादा ओलांडल्या",
+   "contrast": "Light vs dark; sound drains to nothing",
+   "camera": "Locked at ground height",
+   "light": "Dusk falls to night",
+   "transition_in": "Same eyeline",
+   "audio": "Sound drains; VO F7 at 27.3",
+   "method": "Kling 4.0 + Remotion smoke composite",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E4"
+  },
+  {
+   "id": "S11",
+   "start": 33.0,
+   "end": 36.0,
+   "sequence": "8 Hanuman",
+   "picture": "Smoke from the dead diya rises into night cloud and the moon; tilt down to Hanuman rising, calm and powerful, on a moonlit cliff.",
+   "purpose": "Devotion answers the darkness",
+   "contrast": "Stillness before movement",
+   "camera": "Tilt up then down, 35 mm",
+   "light": "Moonlight",
+   "transition_in": "SMOKE WIPE",
+   "audio": "Choir whisper F8 at 33.8, before the wind",
+   "method": "Kling 4.0 references",
+   "tests": [
+    "T4"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Hanuman"
+   ],
+   "environment": "E5"
+  },
+  {
+   "id": "S12",
+   "start": 36.0,
+   "end": 40.0,
+   "sequence": "8 Hanuman",
+   "picture": "The leap across the sea in slow motion.",
+   "purpose": "Power in service",
+   "contrast": "Explosive movement",
+   "camera": "Lateral track with the leap; 120 fps look",
+   "light": "Moonlight on the sea",
+   "transition_in": "Cut on action",
+   "audio": "Wind roar, then hush",
+   "method": "Kling 4.0",
+   "tests": [
+    "T4"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Hanuman"
+   ],
+   "environment": "E5"
+  },
+  {
+   "id": "S13",
+   "start": 40.0,
+   "end": 44.5,
+   "sequence": "9 The Vanara host",
+   "picture": "Dust from Hanuman's landing becomes the dust of thousands on rocky ridges above a grey sea: vanaras with fur, scars, weight, carrying tree trunks and boulders to the half-built setu (Nala's bridge).",
+   "purpose": "Many ordinary hearts follow dharma",
+   "contrast": "Colossal ranks",
+   "camera": "Slow aerial across the ridge",
+   "light": "Overcast ochre storm light",
+   "transition_in": "DUST MATCH CUT",
+   "audio": "First DHOL (level 4)",
+   "method": "Kling 4.0 references",
+   "tests": [
+    "T4"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Vanara host"
+   ],
+   "environment": "E5"
+  },
+  {
+   "id": "S14",
+   "start": 44.5,
+   "end": 46.0,
+   "sequence": "9 The Vanara host",
+   "picture": "Insert: an old vanara's hand tightening on a rock.",
+   "purpose": "One heart inside the host",
+   "contrast": "Colossal vs intimate",
+   "camera": "Macro 100 mm",
+   "light": "Storm light",
+   "transition_in": "Scale cut",
+   "audio": "Dhol continues; F9 begins over the hand",
+   "method": "Kling 4.0",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Vanara"
+   ],
+   "environment": "E5"
+  },
+  {
+   "id": "S15",
+   "start": 46.0,
+   "end": 50.5,
+   "sequence": "10 Dharma-yuddha",
+   "picture": "Lightning sweeps the gold wall: the carved Ram drawing the bow. The warmth front crosses him and the carving becomes the living Ram in silhouette, rear three-quarter, arrow aimed at the sky. RELIEF-TO-LIFE #2.",
+   "purpose": "Dharma stands up: \"उभा ठाकला\"",
+   "contrast": "Gold vs flesh; build to impact",
+   "camera": "Push-in",
+   "light": "Lightning as key; storm",
+   "transition_in": "LIGHT SWEEP (lightning)",
+   "audio": "Brass build; VO F9 from 45.6 so 'ठाक' lands on the 50.5 release",
+   "method": "Kling 4.0 first+last frame vs Seedance 2.5 (draft then final)",
+   "tests": [
+    "T5"
+   ],
+   "poc": null,
+   "relief_to_life": true,
+   "characters": [
+    "Ram"
+   ],
+   "environment": "E1/E6"
+  },
+  {
+   "id": "S16",
+   "start": 50.5,
+   "end": 54.0,
+   "sequence": "10 Dharma-yuddha",
+   "picture": "Release. A ten-headed silhouette in smoke only; fire arrows cross a midnight sky; the arrow's light whites out the frame.",
+   "purpose": "The climax",
+   "contrast": "Full orchestral impact (level 5, once)",
+   "camera": "The film's only speed ramp",
+   "light": "Storm, embers, white-out",
+   "transition_in": "Cut on the release",
+   "audio": "FULL ORCHESTRA hit at 50.5",
+   "method": "Kling 4.0 + Remotion white-out",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E6"
+  },
+  {
+   "id": "S17",
+   "start": 54.0,
+   "end": 56.0,
+   "sequence": "11 Silence",
+   "picture": "White fades to black; falling ash; one breath.",
+   "purpose": "Let the impact land; reset the ear",
+   "contrast": "Impact vs silence",
+   "camera": "None",
+   "light": "None",
+   "transition_in": "Fade from white",
+   "audio": "Silence, one breath",
+   "method": "Local (Remotion)",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": null
+  },
+  {
+   "id": "S18",
+   "start": 56.0,
+   "end": 60.0,
+   "sequence": "12 The return",
+   "picture": "The living Ram's eyes in partial diya light, matched to the carved eye of 0:00 (same screen position); the face never fully shown.",
+   "purpose": "Emotional peak: the gaze we met in gold is alive",
+   "contrast": "Revelation: gold answered by flesh",
+   "camera": "Locked 135 mm",
+   "light": "One diya",
+   "transition_in": "MATCH CUT ON THE EYE",
+   "audio": "Single tanpura; VO F10 at 56.5",
+   "method": "Kling 4.0 references",
+   "tests": [
+    "T2"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [
+    "Ram (eyes)"
+   ],
+   "environment": "E3"
+  },
+  {
+   "id": "S19",
+   "start": 60.0,
+   "end": 62.0,
+   "sequence": "12 The return",
+   "picture": "A hand lights the first diya of the return.",
+   "purpose": "Homecoming begins",
+   "contrast": "Intimate",
+   "camera": "Macro 100 mm",
+   "light": "Flame",
+   "transition_in": "Cut",
+   "audio": "Flame catch",
+   "method": "Kling 4.0 or real-flame plate",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E3"
+  },
+  {
+   "id": "S20",
+   "start": 62.0,
+   "end": 68.0,
+   "sequence": "13 Lamps of the return (tradition)",
+   "picture": "Diya lights diya along ancient steps and roofs; the camera rises to a city of lamps at night — no modern ghat, no rows mimicking today's state Deepotsav.",
+   "purpose": "Joy and homecoming",
+   "contrast": "Intimate flame vs a sea of light",
+   "camera": "Follow the light chain, then overhead rise",
+   "light": "Night and lamps",
+   "transition_in": "LIGHT CHAIN",
+   "audio": "Shehnai and choir (level 3)",
+   "method": "Kling 4.0 / Seedance 2.5",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E3"
+  },
+  {
+   "id": "S21",
+   "start": 68.0,
+   "end": 70.0,
+   "sequence": "14 Title",
+   "picture": "Lamp light climbs the gold wall to its crown in silence.",
+   "purpose": "Anticipation",
+   "contrast": "Silence",
+   "camera": "Crane up",
+   "light": "Flame light sweep",
+   "transition_in": "LIGHT SWEEP up the wall",
+   "audio": "Silence",
+   "method": "Kling 4.0 or Remotion 2.5D on the wall still",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E1"
+  },
+  {
+   "id": "S22",
+   "start": 70.0,
+   "end": 78.0,
+   "sequence": "14 Title",
+   "picture": "The official sun mark ignites; अयोध्या forms in gold; महानाट्य; tagline below (over the title only).",
+   "purpose": "Revelation",
+   "contrast": "The single biggest chord",
+   "camera": "Locked",
+   "light": "Sun mark",
+   "transition_in": "Ignition",
+   "audio": "ORCHESTRAL HIT + one bell at 70.0, then sustain",
+   "method": "Local Remotion: official vectors when supplied, labelled placeholder until then",
+   "tests": [
+    "T8"
+   ],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E1"
+  },
+  {
+   "id": "S23",
+   "start": 78.0,
+   "end": 80.5,
+   "sequence": "15 The stage",
+   "picture": "Pull back from the crown: the gold frame is the theatre proscenium and the carved figures are the cast in the same poses (silhouette until consent). RELIEF-TO-LIFE #3 (reversed).",
+   "purpose": "\"It is live, in Pune\"",
+   "contrast": "Myth vs the reality of the theatre",
+   "camera": "Dolly back — the second bookend pull-back",
+   "light": "Real stage lighting: warm front, cool back, follow-spot",
+   "transition_in": "Continuous",
+   "audio": "Theatre hush, low drone; VO F11 at 78.3",
+   "method": "Kling 4.0 first+last frame; fallback Remotion 2.5D",
+   "tests": [
+    "T6"
+   ],
+   "poc": null,
+   "relief_to_life": true,
+   "characters": [],
+   "environment": "E7"
+  },
+  {
+   "id": "S24",
+   "start": 80.5,
+   "end": 85.0,
+   "sequence": "15 Credits card",
+   "picture": "Card 1 over the stage: organiser and presenter lockups, producer, writer-director.",
+   "purpose": "Credit the makers",
+   "contrast": "—",
+   "camera": "Locked",
+   "light": "Stage",
+   "transition_in": "Dissolve",
+   "audio": "Drone",
+   "method": "Local Remotion",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E7"
+  },
+  {
+   "id": "S25",
+   "start": 85.0,
+   "end": 89.4,
+   "sequence": "15 Event card",
+   "picture": "Card 2: when, where, how to book (confirmed fields only).",
+   "purpose": "Call to action",
+   "contrast": "—",
+   "camera": "Locked",
+   "light": "Stage",
+   "transition_in": "Dissolve",
+   "audio": "VO F12 at 85.2",
+   "method": "Local Remotion",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": "E7"
+  },
+  {
+   "id": "S26",
+   "start": 89.4,
+   "end": 90.0,
+   "sequence": "15 End",
+   "picture": "The last diya; shankh tail; cut to black.",
+   "purpose": "Close the circle",
+   "contrast": "—",
+   "camera": "Locked",
+   "light": "One diya",
+   "transition_in": "Cut",
+   "audio": "Shankh tail",
+   "method": "Local Remotion",
+   "tests": [],
+   "poc": null,
+   "relief_to_life": false,
+   "characters": [],
+   "environment": null
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "F1",
+   "start": 3.7,
+   "slot_s": 2.8,
+   "text": "काळाच्या पलीकडे…"
+  },
+  {
+   "id": "F2",
+   "start": 6.7,
+   "slot_s": 3.4,
+   "text": "एक गाथा… जागी होते."
+  },
+  {
+   "id": "F3",
+   "start": 10.6,
+   "slot_s": 4.4,
+   "text": "एका नगरीची… एका युगाची…"
+  },
+  {
+   "id": "F4",
+   "start": 16.0,
+   "slot_s": 2.5,
+   "text": "त्यागाची…"
+  },
+  {
+   "id": "F5",
+   "start": 21.6,
+   "slot_s": 2.5,
+   "text": "निष्ठेची…"
+  },
+  {
+   "id": "F6",
+   "start": 25.4,
+   "slot_s": 2.3,
+   "text": "आणि मर्यादेची."
+  },
+  {
+   "id": "F7",
+   "start": 27.9,
+   "slot_s": 5.9,
+   "text": "जेव्हा अधर्माने… मर्यादा ओलांडल्या…"
+  },
+  {
+   "id": "F8",
+   "start": 33.8,
+   "slot_s": 3.5,
+   "text": "रामो विग्रहवान् धर्मः"
+  },
+  {
+   "id": "F9",
+   "start": 45.6,
+   "slot_s": 5.3,
+   "text": "तेव्हा धर्म… धनुष्य घेऊन उभा ठाकला."
+  },
+  {
+   "id": "F10",
+   "start": 56.3,
+   "slot_s": 6.6,
+   "text": "युगे लोटली… पण त्या गाथेचे तेज… मावळले नाही."
+  },
+  {
+   "id": "F11",
+   "start": 78.8,
+   "slot_s": 3.7,
+   "text": "ती गाथा… आता रंगमंचावर."
+  },
+  {
+   "id": "F12",
+   "start": 85.4,
+   "slot_s": 3.0,
+   "text": "पुणेकरांनो… सज्ज व्हा!"
+  }
+ ],
+ "cards": [
+  {
+   "id": "TITLE",
+   "start": 70.5,
+   "end": 78.0,
+   "text": "अयोध्या",
+   "kind": "official title (vector, D8)"
+  },
+  {
+   "id": "GENRE",
+   "start": 72.0,
+   "end": 78.0,
+   "text": "महानाट्य",
+   "kind": "title"
+  },
+  {
+   "id": "TAGLINE",
+   "start": 74.0,
+   "end": 78.0,
+   "text": "भारतवर्षातील अलौकिक धर्मयुद्ध",
+   "kind": "tagline, over the title only"
+  },
+  {
+   "id": "CARD1",
+   "start": 80.5,
+   "end": 85.0,
+   "text": "निर्मिती प्रणय प्रभाकर तेली लेखन व दिग्दर्शन केदार आनंद देसाई",
+   "kind": "credits + Rotary and Sindhusankalpa logo lockups (logos, not words)"
+  },
+  {
+   "id": "CARD2",
+   "start": 85.0,
+   "end": 89.4,
+   "text": "जानेवारी २०२७ अखेरीस पुणे [तारखा, स्थळ, वेळ, बुकिंग]",
+   "kind": "event card — confirmed fallback text now; dates/venue/time/booking only once cleared",
+   "unconfirmed": true
+  }
+ ],
+ "audio_cues": [
+  {
+   "id": "A01",
+   "t": 0,
+   "cue": "Bronze tone"
+  },
+  {
+   "id": "A02",
+   "t": 2.5,
+   "cue": "Shankh"
+  },
+  {
+   "id": "A03",
+   "t": 6,
+   "cue": "Metal rings into water"
+  },
+  {
+   "id": "A04",
+   "t": 10,
+   "cue": "Strings + shehnai (level 3)"
+  },
+  {
+   "id": "A05",
+   "t": 15,
+   "cue": "Silence cut"
+  },
+  {
+   "id": "A06",
+   "t": 20,
+   "cue": "Bansuri"
+  },
+  {
+   "id": "A07",
+   "t": 24,
+   "cue": "Wrong chime (deer)"
+  },
+  {
+   "id": "A08",
+   "t": 27,
+   "cue": "Sound drains"
+  },
+  {
+   "id": "A09",
+   "t": 33.8,
+   "cue": "Choir whisper"
+  },
+  {
+   "id": "A10",
+   "t": 40,
+   "cue": "Dhol (level 4)"
+  },
+  {
+   "id": "A11",
+   "t": 46,
+   "cue": "Brass build"
+  },
+  {
+   "id": "A12",
+   "t": 50.5,
+   "cue": "FULL ORCHESTRA (level 5, once)"
+  },
+  {
+   "id": "A13",
+   "t": 54,
+   "cue": "Silence, one breath"
+  },
+  {
+   "id": "A14",
+   "t": 56,
+   "cue": "Tanpura"
+  },
+  {
+   "id": "A21",
+   "t": 60.2,
+   "cue": "Flame catch (in the F10 pause)"
+  },
+  {
+   "id": "A15",
+   "t": 63.0,
+   "cue": "Shehnai + choir (level 3)"
+  },
+  {
+   "id": "A16",
+   "t": 68,
+   "cue": "Silence"
+  },
+  {
+   "id": "A17",
+   "t": 70,
+   "cue": "Title hit + one bell"
+  },
+  {
+   "id": "A18",
+   "t": 78,
+   "cue": "Theatre hush"
+  },
+  {
+   "id": "A19",
+   "t": 89.4,
+   "cue": "Shankh tail"
+  },
+  {
+   "id": "A20",
+   "t": 90,
+   "cue": "Black"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayodhya teaser review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a producer's review board — calm, exact, ceremonial only in the title.
+   IDEA: the gold relief wall read as a 90-second strip; each shot is a carved panel.
+   PICTURE: the timeline strip — sequences, narration, text cards and the three relief-to-life marks.
+   COLOUR and TYPE: midnight blue ground, antique gold for structure, diya amber only for "needs you"; Tiro Devanagari Marathi for Marathi, Mukta for everything else.
+   LAYOUT: one column on a phone; strip on top, panels below; tabs as a wrapping row. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#0b1026);--panel:light-dark(#fffaf0,#141a3a);--ink:light-dark(#1b1a17,#ede6d6);--mute:light-dark(#5d5747,#a9a3bd);--gold:light-dark(#8a6420,#e9c46a);--deep:light-dark(#a87a2a,#a87a2a);--amber:light-dark(#b3541e,#ffb347);--line:light-dark(#e2d6bb,#262e5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,7vw,52px)/1.05 "Tiro Devanagari Marathi",serif;color:var(--gold);margin:0;text-wrap:balance}
+h2{font-size:22px;margin:28px 0 10px;line-height:1.2}
+.mr{font-family:"Tiro Devanagari Marathi",serif}
+.sub{color:var(--mute);margin:6px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a[aria-current=page]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(24px,5vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.need b{color:var(--amber)}
+.strip{position:relative;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lane{position:relative;height:34px;margin:6px 0}
+.lane .lab{position:absolute;left:0;top:-2px;font-size:13px;color:var(--mute)}
+.lane .track{position:absolute;left:78px;right:0;top:0;bottom:0}
+.seg{position:absolute;top:2px;bottom:2px;border-radius:3px;background:var(--deep);opacity:.55;border:0;padding:0;cursor:pointer}
+.seg.on{opacity:1;outline:2px solid var(--gold)}
+.seg.r2l{background:var(--amber);opacity:.9}
+.vo{position:absolute;top:8px;bottom:8px;border-radius:3px;background:var(--gold);opacity:.8}
+.card{position:absolute;top:8px;bottom:8px;border-radius:3px;background:light-dark(#6f8aa6,#7d93c9)}
+.ticks{position:relative;height:16px;margin-left:78px;font-size:12px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0}
+.shot summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;min-height:44px}
+.shot summary::-webkit-details-marker{display:none}
+.shot .tc{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold);font-weight:700}
+.shot .pic{grid-column:1/-1;color:var(--mute)}
+.shot dl{margin:0;padding:0 14px 14px;display:grid;grid-template-columns:8.5em 1fr;gap:6px 12px}
+.shot dt{color:var(--mute);font-size:14px}.shot dd{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid var(--amber);color:var(--amber);margin-left:6px}
+video{width:100%;max-width:360px;border-radius:10px;border:1px solid var(--line);background:#000;display:block}
+.vids{display:flex;gap:16px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line-mr{font-size:22px;line-height:1.4}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.pending{color:var(--amber);font-weight:700}.done{color:var(--gold);font-weight:700}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.note{font-size:14px;color:var(--mute)}
+section[hidden]{display:none}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font:600 13px/1.4 Mukta,system-ui,sans-serif}.stack td:empty{display:none}.shot dl{grid-template-columns:1fr}.lane .track{left:56px}.ticks{margin-left:56px}.lane .lab{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:opacity .2s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+  <h1>अयोध्या · teaser review</h1>
+  <p class="sub">Gate 1b pre-production — 90 s vertical (9:16). Concept 1 स्वर्णशिल्प approved. No paid generation has run.</p>
+  <div class="kpis" id="kpis"></div>
+  <nav id="nav"></nav>
+</header>
+<main class="band" style="padding-top:0">
+  <section id="v-timeline"></section>
+  <section id="v-script" hidden></section>
+  <section id="v-budget" hidden></section>
+  <section id="v-approvals" hidden></section>
+  <section id="v-assets" hidden></section>
+</main>
+<script>
+{
+const D = /*DATA*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+const tc = t => `${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
+const M = D.shots, L = M.length_s, pct = t => (t / L * 100) + '%';
+const sum = D.budget_summary;
+const num = re => { const m = sum.match(re); return m ? parseFloat(m[1]) : NaN; };
+const total = num(/Total budget: ([\d.]+)/), r1 = num(/Release 1:.*total ([\d.]+)/), r2 = num(/Release 2:.*total ([\d.]+)/), bal = D.budget.account.balance_credits;
+const pendingCount = D.approvals.flatMap(t => t.rows).filter(r => /pending/i.test(r[r.length-1])).length;
+
+document.getElementById('kpis').innerHTML = [
+  ['90.0 s', `${M.shots.length} shots, validated`],
+  [`${bal}`, 'credits on the account'],
+  [`≈ ${Math.round(r1)}`, 'release 1 credits (incl. 30 % reserve)', 1],
+  [`≈ ${Math.round(total)}`, 'full test, both releases'],
+  [`${pendingCount}`, 'approvals waiting', 1]
+].map(([b, s, n]) => `<div class="kpi${n ? ' need' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const views = [['timeline','Timeline'],['script','Script'],['budget','Budget'],['approvals','Approvals'],['assets','Missing & schedule']];
+function show() {
+  const h = location.hash.slice(1); const cur = views.some(v => v[0] === h) ? h : 'timeline';
+  document.getElementById('nav').innerHTML = views.map(([id, n]) => `<a href="#${id}"${id === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  for (const [id] of views) document.getElementById('v-' + id).hidden = id !== cur;
+}
+addEventListener('hashchange', show);
+
+// Timeline
+const seqs = [];
+for (const s of M.shots) { const last = seqs[seqs.length-1]; if (last && last.name === s.sequence) last.end = s.end; else seqs.push({name: s.sequence, start: s.start, end: s.end}); }
+const ticks = [0,15,30,45,60,75,90].map(t => `<span style="left:${pct(t)}">${tc(t).replace('.0','')}</span>`).join('');
+const shotLane = M.shots.map(s => `<button class="seg${s.relief_to_life ? ' r2l' : ''}" data-id="${esc(s.id)}" aria-label="${esc(s.id)} ${tc(s.start)}" style="left:${pct(s.start)};width:calc(${pct(s.end - s.start)} - 1px)"></button>`).join('');
+const voLane = M.voiceover.map(v => `<span class="vo" title="${esc(v.text)}" style="left:${pct(v.start)};width:${pct(v.slot_s)}"></span>`).join('');
+const cardLane = M.cards.map(c => `<span class="card" title="${esc(c.text)}" style="left:${pct(c.start)};width:${pct(c.end - c.start)}"></span>`).join('');
+const shotHtml = s => {
+  const vo = M.voiceover.filter(v => v.start >= s.start && v.start < s.end);
+  return `<details class="shot" id="shot-${esc(s.id)}"><summary><span class="tc">${esc(s.id)} · ${tc(s.start)}–${tc(s.end)}</span><span><b>${esc(s.sequence)}</b>${s.relief_to_life ? '<span class="tag">relief-to-life</span>' : ''}${s.tests.length ? `<span class="tag">${esc(s.tests.join(', '))}</span>` : ''}</span><span class="pic">${esc(s.picture)}</span></summary>
+  <dl><dt>Purpose</dt><dd>${esc(s.purpose)}</dd><dt>Contrast</dt><dd>${esc(s.contrast)}</dd><dt>Camera</dt><dd>${esc(s.camera)}</dd><dt>Light</dt><dd>${esc(s.light)}</dd><dt>Transition in</dt><dd>${esc(s.transition_in)}</dd><dt>Sound</dt><dd>${esc(s.audio)}</dd>
+  ${vo.map(v => `<dt>Narration ${tc(v.start)}</dt><dd class="mr line-mr">${esc(v.text)}</dd>`).join('')}
+  <dt>Method</dt><dd>${esc(s.method)}</dd>${s.poc ? `<dt>Proof route</dt><dd>${esc(s.poc)}</dd>` : ''}${s.characters.length ? `<dt>Characters</dt><dd>${esc(s.characters.join(', '))}</dd>` : ''}${s.environment ? `<dt>Environment</dt><dd>${esc(s.environment)}</dd>` : ''}</dl></details>`;
+};
+document.getElementById('v-timeline').innerHTML = `
+  <h2>The 90 seconds</h2>
+  <div class="strip">
+    <div class="ticks">${ticks}</div>
+    <div class="lane"><span class="lab">Shots</span><div class="track">${shotLane}</div></div>
+    <div class="lane"><span class="lab">Voice</span><div class="track">${voLane}</div></div>
+    <div class="lane"><span class="lab">Text</span><div class="track">${cardLane}</div></div>
+    <div class="legend"><span><i style="background:var(--amber)"></i>Relief-to-life (3 only)</span><span><i style="background:var(--gold)"></i>Narration</span><span><i style="background:light-dark(#6f8aa6,#7d93c9)"></i>Title and cards</span></div>
+  </div>
+  <p class="note">Tap a shot in the strip to open it. Validator: 0 errors; ${esc(M.voiceover.length)} narration lines, ${esc(M.cards.length)} text cards, each with reading time checked.</p>
+  <h2>Timing animatic (boards only, no generated footage)</h2>
+  <div class="vids"><figure style="margin:0"><video controls playsinline preload="metadata" src="animatic_v0_first15s.mp4"></video><figcaption class="note">First 15 s, 1080×1920</figcaption></figure>
+  <figure style="margin:0"><video controls playsinline preload="metadata" src="animatic_v0_full90s.mp4"></video><figcaption class="note">Full 90 s, 540×960</figcaption></figure></div>
+  <h2>Shot by shot</h2>
+  ${seqs.map(q => `<h2 style="font-size:18px;color:var(--gold)">${esc(q.name)} <span class="note">${tc(q.start)}–${tc(q.end)}</span></h2>${M.shots.filter(s => s.sequence === q.name).map(shotHtml).join('')}`).join('')}`;
+document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.seg.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  const d = document.getElementById('shot-' + b.dataset.id); if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+}));
+
+// Script
+const S = D.script;
+document.getElementById('v-script').innerHTML = `
+  <h2>Final recommended narration</h2>
+  <p class="note">Reviewed by the Marathi language director, cultural consultant, creative director and sound director. Marathi checker: 0 errors. <b>A human Marathi reviewer must still approve every line.</b></p>
+  <table class="stack"><thead><tr><th>At</th><th>Marathi</th><th>Pronunciation and meaning</th><th>Delivery</th></tr></thead><tbody>
+  ${S.final.map(f => `<tr><td class="n">${tc(f.start)}</td><td class="mr line-mr">${esc(f.text)}</td><td><i>${esc(f.pron)}</i><br>${esc(f.meaning)}</td><td>${esc(f.delivery)}</td></tr>`).join('')}
+  </tbody></table>
+  <h2>Alternatives kept</h2>
+  <table class="stack"><thead><tr><th>ID</th><th>Marathi</th><th>Why</th></tr></thead><tbody>${S.alternatives.map(a => `<tr><td>${esc(a.id)}</td><td class="mr line-mr">${esc(a.text)}</td><td>${esc(a.note)}</td></tr>`).join('')}</tbody></table>
+  <h2>What changed from the director's cut</h2>
+  <table class="stack"><thead><tr><th>Change</th><th>Reason</th></tr></thead><tbody>${S.changes.map(([a, b]) => `<tr><td class="mr">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+  <h2>Earlier versions</h2>
+  <details class="shot"><summary><b>Producer's director's cut</b></summary><dl>${S.versions.directors_cut.map(x => `<dt>${esc(x.time)}</dt><dd class="mr line-mr">${esc(x.text)}</dd>`).join('')}</dl></details>
+  <details class="shot"><summary><b>Original Script A</b></summary><dl>${S.versions.original_script_a.map(x => `<dt>${esc(x.id)}</dt><dd class="mr line-mr">${esc(x.text)}</dd>`).join('')}</dl></details>
+  <details class="shot"><summary><b>Marathi director's Version 3</b></summary><dl>${S.versions.marathi_director_v3.map(x => `<dt>${esc(x.id)}</dt><dd class="mr line-mr">${esc(x.text)}</dd>`).join('')}</dl></details>`;
+
+// Budget
+const U = D.budget.unit_costs, B = D.budget.batches, R = D.budget.retakes;
+const cost = it => it.jobs * U[it.unit].credits;
+const relTotal = r => B.filter(b => b.release === r).reduce((a, b) => a + cost(b), 0) + R.filter(b => b.release === r).reduce((a, b) => a + cost(b), 0);
+const row = it => `<tr><td>${esc(it.id)}</td><td>${esc(it.name)}${it.purpose ? `<br><span class="note">${esc(it.purpose)}</span>` : ''}</td><td>${esc(U[it.unit].model)}<br><span class="note">${esc(U[it.unit].setting)}</span></td><td class="n">${it.jobs}</td><td class="n">${U[it.unit].credits}</td><td class="n">${cost(it)}</td></tr>`;
+const tbl = items => `<table class="stack"><thead><tr><th>Batch</th><th>What</th><th>Model and setting</th><th>Jobs</th><th>Each</th><th>Credits</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table>`;
+const p1 = relTotal(1), p2 = relTotal(2);
+document.getElementById('v-budget').innerHTML = `
+  <h2>Two releases, each with a 30 % reserve</h2>
+  <div class="kpis"><div class="kpi need"><b>≈ ${Math.round(r1)}</b><span>Release 1: ${p1.toFixed(1)} planned + ${(r1 - p1).toFixed(1)} reserve — highest-risk tests (T5, T1, T7, T3 Kling, T8)</span></div>
+  <div class="kpi"><b>≈ ${Math.round(r2)}</b><span>Release 2 after Gate 2: ${p2.toFixed(1)} planned + ${(r2 - p2).toFixed(1)} reserve</span></div>
+  <div class="kpi"><b>${bal}</b><span>Balance today. Packs offered: ${esc(D.budget.credit_packs_offered.join(', '))}</span></div></div>
+  <p class="note">Release 1 needs one 1,000-credit pack; release 2 one more 500-credit pack. Nothing is bought or generated without the producer's explicit yes. Quotes taken free on 4 Dec 2026 and re-taken before each batch. Seedance finalising is budgeted at the full 1080p price because it cannot be quoted before a draft exists.</p>
+  <h2>Release 1</h2>${tbl([...B.filter(b => b.release === 1), ...R.filter(b => b.release === 1)])}
+  <h2>Release 2</h2>${tbl([...B.filter(b => b.release === 2), ...R.filter(b => b.release === 2)])}
+  <h2>Calculator output</h2><pre>${esc(sum)}</pre>`;
+
+// Approvals, assets, schedule
+const mdTable = t => `<h2>${esc(t.heading)}</h2><table class="stack"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i === r.length - 1 ? (/pending|missing|to /i.test(c) ? 'pending' : /approved|closed/i.test(c) ? 'done' : '') : ''}">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+document.getElementById('v-approvals').innerHTML = D.approvals.map(mdTable).join('');
+document.getElementById('v-assets').innerHTML = D.assets.map(mdTable).join('') + D.schedule.map(mdTable).join('');
+show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+{
+ "version": "2026-12-04 Gate 1b",
+ "account": {
+  "provider": "Higgsfield",
+  "plan": "lite",
+  "balance_credits": 8.03,
+  "checked": "2026-12-04 via balance tool"
+ },
+ "unit_costs": {
+  "nbp_2k": {
+   "model": "nano_banana_pro",
+   "setting": "2K, 9:16, 1 image",
+   "credits": 2,
+   "source": "estimate_image_cost 2026-12-04 (count 4 = 8, so billed per image)"
+  },
+  "nbp_4k": {
+   "model": "nano_banana_pro",
+   "setting": "4K, 9:16, 1 image",
+   "credits": 4,
+   "source": "estimate_image_cost 2026-12-04"
+  },
+  "seedream": {
+   "model": "Seedream 5.5",
+   "setting": "2K, 1 image",
+   "credits": 1.5,
+   "source": "estimate_image_cost, earlier quote 2026-12-04"
+  },
+  "klingimg": {
+   "model": "Kling Image 4.0",
+   "setting": "2K, 1 image",
+   "credits": 2,
+   "source": "estimate_image_cost, earlier quote 2026-12-04"
+  },
+  "kling_6": {
+   "model": "kling4_0",
+   "setting": "image-to-video, 1080p, 6 s, 9:16",
+   "credits": 22.5,
+   "source": "estimate_video_cost 2026-12-04"
+  },
+  "kling_4": {
+   "model": "kling4_0",
+   "setting": "image-to-video, 1080p, 4 s, 9:16",
+   "credits": 15,
+   "source": "estimate_video_cost 2026-12-04"
+  },
+  "sd_draft": {
+   "model": "seedance_2_5",
+   "setting": "omni_reference, 480p draft, 6 s, no audio",
+   "credits": 18,
+   "source": "estimate_video_cost 2026-12-04"
+  },
+  "sd_1080": {
+   "model": "seedance_2_5",
+   "setting": "omni_reference, 1080p, 6 s, no audio (also assumed for finalising a draft; the finalise price cannot be quoted until a draft exists)",
+   "credits": 96,
+   "source": "estimate_video_cost 2026-12-04"
+  },
+  "veo_6": {
+   "model": "veo3_1",
+   "setting": "preview, high, 6 s, 9:16",
+   "credits": 60,
+   "source": "estimate_video_cost 2026-12-04"
+  },
+  "local": {
+   "model": "Remotion / FFmpeg (local)",
+   "setting": "no generation",
+   "credits": 0,
+   "source": "local"
+  }
+ },
+ "batches": [
+  {
+   "id": "A1",
+   "stage": "A images",
+   "name": "Style frames",
+   "purpose": "Lock the look: gold relief, living world, stage — 2 moments each",
+   "unit": "nbp_2k",
+   "jobs": 6,
+   "release": 1
+  },
+  {
+   "id": "A2",
+   "stage": "A images",
+   "name": "Cross-model gold check",
+   "purpose": "Best 2 style frames on 2 other image models",
+   "unit": "seedream",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "A2b",
+   "stage": "A images",
+   "name": "Cross-model gold check",
+   "purpose": "(second model)",
+   "unit": "klingimg",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "A3",
+   "stage": "A images",
+   "name": "Relief material and panels",
+   "purpose": "Eye macro, wall, Sarayu panel, Ram panel, Hanuman panel, return panel, crown, proscenium frame",
+   "unit": "nbp_2k",
+   "jobs": 8,
+   "release": 1
+  },
+  {
+   "id": "A4a-R",
+   "stage": "A images",
+   "name": "Ram turnaround",
+   "purpose": "Ram 4-view sheet x 3 iterations",
+   "unit": "nbp_2k",
+   "jobs": 3,
+   "release": 1
+  },
+  {
+   "id": "A4a",
+   "stage": "A images",
+   "name": "Character turnarounds",
+   "purpose": "Sita, Lakshman, Hanuman 4-view sheets x 3 iterations",
+   "unit": "nbp_2k",
+   "jobs": 9,
+   "release": 2
+  },
+  {
+   "id": "A4b-R",
+   "stage": "A images",
+   "name": "Ram costume states",
+   "purpose": "Ram royal + exile x 2 iterations",
+   "unit": "nbp_2k",
+   "jobs": 4,
+   "release": 1
+  },
+  {
+   "id": "A4b",
+   "stage": "A images",
+   "name": "Costume-state detail sheets",
+   "purpose": "Sita royal+exile, Lakshman royal+exile, Hanuman: 5 states x 2 iterations (Sita Lanka state written, not generated in the test)",
+   "unit": "nbp_2k",
+   "jobs": 10,
+   "release": 2
+  },
+  {
+   "id": "A4c-R",
+   "stage": "A images",
+   "name": "Ram locked sheets",
+   "purpose": "Ram royal + exile at 4K",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "A4c",
+   "stage": "A images",
+   "name": "Locked character sheets",
+   "purpose": "One 4K lock per remaining costume state (5)",
+   "unit": "nbp_4k",
+   "jobs": 5,
+   "release": 2
+  },
+  {
+   "id": "A4d",
+   "stage": "A images",
+   "name": "Vanara army and Ravana silhouette concepts",
+   "purpose": "Grounded Vanara host; Ravana as storm silhouette",
+   "unit": "nbp_2k",
+   "jobs": 4,
+   "release": 2
+  },
+  {
+   "id": "A5a",
+   "stage": "A images",
+   "name": "Environment views",
+   "purpose": "Relief hall, Sarayu, ancient Ayodhya, forest, setu and sea before Lanka, theatre: 2 views each",
+   "unit": "nbp_2k",
+   "jobs": 12,
+   "release": 2
+  },
+  {
+   "id": "A5b",
+   "stage": "A images",
+   "name": "Locked environment sheets",
+   "purpose": "One 4K lock per environment",
+   "unit": "nbp_4k",
+   "jobs": 6,
+   "release": 2
+  },
+  {
+   "id": "T5k",
+   "stage": "B tests",
+   "test": "T5",
+   "priority": 1,
+   "name": "Carved Ram drawing the bow becomes the living silhouette (beat 10, relief-to-life #2): identity, pose, anatomy",
+   "purpose": "Keyframes: gold figure + living figure, 2 iterations at 2K then 4K locks",
+   "unit": "nbp_2k",
+   "jobs": 4,
+   "release": 1
+  },
+  {
+   "id": "T5l",
+   "stage": "B tests",
+   "test": "T5",
+   "priority": 1,
+   "name": "T5 keyframe locks",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T5v",
+   "stage": "B tests",
+   "test": "T5",
+   "priority": 1,
+   "name": "T5 Kling takes",
+   "unit": "kling_6",
+   "jobs": 3,
+   "release": 1
+  },
+  {
+   "id": "T5d",
+   "stage": "B tests",
+   "test": "T5",
+   "priority": 1,
+   "name": "T5 Seedance drafts",
+   "unit": "sd_draft",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T5f",
+   "stage": "B tests",
+   "test": "T5",
+   "priority": 1,
+   "name": "T5 Seedance finalise best draft",
+   "unit": "sd_1080",
+   "jobs": 1,
+   "release": 1
+  },
+  {
+   "id": "T1k",
+   "stage": "B tests",
+   "test": "T1",
+   "priority": 2,
+   "name": "Carved Sarayu becomes water; camera dips through (beat 3, relief-to-life #1)",
+   "purpose": "Keyframes: carved river, living river",
+   "unit": "nbp_2k",
+   "jobs": 4,
+   "release": 1
+  },
+  {
+   "id": "T1l",
+   "stage": "B tests",
+   "test": "T1",
+   "priority": 2,
+   "name": "T1 keyframe locks",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T1v",
+   "stage": "B tests",
+   "test": "T1",
+   "priority": 2,
+   "name": "T1 Kling takes",
+   "unit": "kling_6",
+   "jobs": 3,
+   "release": 1
+  },
+  {
+   "id": "T1d",
+   "stage": "B tests",
+   "test": "T1",
+   "priority": 2,
+   "name": "T1 Seedance drafts",
+   "unit": "sd_draft",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T1f",
+   "stage": "B tests",
+   "test": "T1",
+   "priority": 2,
+   "name": "T1 Seedance finalise best draft",
+   "unit": "sd_1080",
+   "jobs": 1,
+   "release": 1
+  },
+  {
+   "id": "T7k",
+   "stage": "B tests",
+   "test": "T7",
+   "priority": 3,
+   "name": "Opening hook: carved-eye macro with travelling flame reflection, pull-back to the wall (beats 1–2)",
+   "purpose": "4K stills: eye macro, wall base, wall crown",
+   "unit": "nbp_4k",
+   "jobs": 3,
+   "release": 1
+  },
+  {
+   "id": "T7l",
+   "stage": "B tests",
+   "test": "T7",
+   "priority": 3,
+   "name": "T7 local version: animated flame reflection over the 4K still (Remotion)",
+   "unit": "local",
+   "jobs": 1,
+   "release": 1
+  },
+  {
+   "id": "T7v",
+   "stage": "B tests",
+   "test": "T7",
+   "priority": 3,
+   "name": "T7 generated eye macro (compare with local)",
+   "unit": "kling_4",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T7w",
+   "stage": "B tests",
+   "test": "T7",
+   "priority": 3,
+   "name": "T7 wall-scale crane",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "T6k",
+   "stage": "B tests",
+   "test": "T6",
+   "priority": 4,
+   "name": "Gold frame becomes the theatre proscenium (beat 15, relief-to-life #3, reversed)",
+   "purpose": "Keyframes: gold frame, lit stage through the same frame",
+   "unit": "nbp_2k",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T6l",
+   "stage": "B tests",
+   "test": "T6",
+   "priority": 4,
+   "name": "T6 keyframe locks",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T6c",
+   "stage": "B tests",
+   "test": "T6",
+   "priority": 4,
+   "name": "T6 local 2.5D pull-back composite (Remotion)",
+   "unit": "local",
+   "jobs": 1,
+   "release": 2
+  },
+  {
+   "id": "T6v",
+   "stage": "B tests",
+   "test": "T6",
+   "priority": 4,
+   "name": "T6 Kling first+last frame takes",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T2k",
+   "stage": "B tests",
+   "test": "T2",
+   "priority": 5,
+   "name": "Ram restraint shots: hands laying the ornaments; the three walking out of the gate; the eyes in diya light (beats 5, 12)",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 2,
+   "purpose": "Keyframes: hands with ornaments, eyes (gate walk reuses the A5 Ayodhya gate lock)"
+  },
+  {
+   "id": "T2v",
+   "stage": "B tests",
+   "test": "T2",
+   "priority": 5,
+   "name": "T2 Kling takes",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T3k",
+   "stage": "B tests",
+   "test": "T3",
+   "priority": 6,
+   "name": "Ancient Ayodhya rising-crane reveal with the tiny figure (beat 4)",
+   "unit": "nbp_4k",
+   "jobs": 1,
+   "release": 1
+  },
+  {
+   "id": "T3v",
+   "stage": "B tests",
+   "test": "T3",
+   "priority": 6,
+   "name": "T3 Veo 3.1",
+   "unit": "veo_6",
+   "jobs": 1,
+   "release": 2
+  },
+  {
+   "id": "T3w",
+   "stage": "B tests",
+   "test": "T3",
+   "priority": 6,
+   "name": "T3 Kling",
+   "unit": "kling_6",
+   "jobs": 1,
+   "release": 1
+  },
+  {
+   "id": "T4k",
+   "stage": "B tests",
+   "test": "T4",
+   "priority": 7,
+   "name": "Hanuman rising and the Vanara host on the ridge (beats 8–9)",
+   "unit": "nbp_4k",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T4v",
+   "stage": "B tests",
+   "test": "T4",
+   "priority": 7,
+   "name": "T4 Kling: Hanuman rising; Vanara host on the setu",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "T8",
+   "stage": "B tests",
+   "test": "T8",
+   "priority": 8,
+   "name": "Title integration in Remotion (placeholder until vectors)",
+   "unit": "local",
+   "jobs": 1,
+   "release": 1
+  }
+ ],
+ "retakes": [
+  {
+   "id": "R1",
+   "name": "Extra Kling takes on T5/T1 (release 1)",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 1
+  },
+  {
+   "id": "R1b",
+   "name": "Extra Kling takes on T6/T2 (release 2)",
+   "unit": "kling_6",
+   "jobs": 2,
+   "release": 2
+  },
+  {
+   "id": "R2",
+   "name": "Keyframe redo (release 1)",
+   "unit": "nbp_4k",
+   "jobs": 3,
+   "release": 1
+  },
+  {
+   "id": "R2b",
+   "name": "Keyframe redo (release 2)",
+   "unit": "nbp_4k",
+   "jobs": 3,
+   "release": 2
+  }
+ ],
+ "reserve_fraction": 0.3,
+ "credit_packs_offered": [
+  500,
+  1000,
+  2000,
+  4000
+ ],
+ "credit_packs_source": "Higgsfield show_plans_and_credits tool description (prices not retrieved: opening it shows checkout links, which needs your approval)"
+}

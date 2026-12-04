@@ -17,6 +17,28 @@ Owner: executive-creative-director. Newest first. A decision is final only when 
 | D9 | The theatre is revealed only at the end; the first 60–70 s must not feel like an advert (G4 resolved in this direction) |
 | D10 | All Marathi copy reviewed by a competent human Marathi reviewer before release |
 
+## Decided by the user (Gate 1b executive creative review, 4 Dec 2026)
+
+| # | Decision |
+| --- | --- |
+| D11 | **Concept 1 स्वर्णशिल्प approved** as the primary direction, with Concept 2's diya motif and Concept 3's midnight-blue celestial atmosphere |
+| D12 | Raise the ambition to a monumental theatrical teaser: built on contrasts; every major shot has a purpose; relief-to-life is the signature but is not repeated for every character |
+| D13 | Lighting serves the narrative; the Gate 1 §6 "dawn and dusk only" rule is withdrawn |
+| D14 | A culturally grounded Vanara army replaces the generic "army of light" |
+| D15 | **No reference to the 2024 consecration is approved.** "दोन दीपोत्सव" stays pending the director |
+| D16 | The 800-credit figure is a proposed test budget, not a ceiling; a larger plan may be presented with justification. No purchase or paid generation without explicit approval |
+| D17 | Script A is not replaced automatically; the director's cut is evaluated with it and one final script recommended, alternatives retained; the human Marathi reviewer approves the final |
+
+## Recommended at Gate 1b, awaiting the user (see `preproduction/12_APPROVAL_CHECKLIST.md`)
+
+| # | Recommendation | Source |
+| --- | --- | --- |
+| R11 | Opening on Shri Ram's carved eye, which never moves; answered by the living eyes at 0:56 | ECD review |
+| R12 | Relief-to-life used three times only: the Sarayu, Ram drawing the bow, the proscenium in reverse | ECD review |
+| R13 | Score ladder: full orchestra once, at the bow release (50.5 s); one chord and one bell for the title | ECD + sound |
+| R14 | Final narration F1–F12 (director's cut with repairs: no "इतिहास", "धनुष्य" not "धनुष्यबाण", "आजही" not used) | Marathi, cultural, ECD, sound reviews |
+| R15 | Test budget in two releases: ≈ 941 credits now (one 1,000-credit pack), ≈ 563 after Gate 2 | `preproduction/10_POC_BUDGET.md` |
+
 ## Awaiting the user (raised 4 Dec 2026)
 
 | ID | Decision | Recommendation |
