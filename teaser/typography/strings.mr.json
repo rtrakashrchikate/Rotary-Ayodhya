@@ -1,0 +1,16 @@
+[
+ {"id":"title","text":"अयोध्या","source":"Poster 1 and 2, title-logo video rv03"},
+ {"id":"genre","text":"महानाट्य","source":"Poster 1 (poster 2 misspells it महानाटय)"},
+ {"id":"tagline","text":"भारतवर्षातील अलौकिक धर्मयुद्ध","source":"Poster 1, rv03 (poster 2 reads भारतपर्वातील)"},
+ {"id":"hook","text":"पुणेकरांनो, सज्ज व्हा!","source":"Poster 2"},
+ {"id":"journey","text":"दोन दीपोत्सव… शतकानुशतकांचा प्रवास…","source":"Poster 2"},
+ {"id":"wonder","text":"एक अद्भुत महानाट्य!","source":"Poster 2 (corrected spelling)"},
+ {"id":"soon","text":"पुण्यात लवकरच…","source":"rv03"},
+ {"id":"presenter","text":"रोटरी क्लब ऑफ पुणे डेक्कन जिमखाना आयोजित","source":"rv03"},
+ {"id":"company","text":"सिंधुसंकल्प एंटरटेनमेंट प्रा. लि. प्रस्तुत","source":"Poster 2 (poster 1 logo reads सिंधूसंकल्प अकादमी)"},
+ {"id":"producer","text":"निर्मिती : प्रणय प्रभाकर तेली","source":"Poster 1"},
+ {"id":"director","text":"लेखन व दिग्दर्शन : केदार आनंद देसाई","source":"Poster 1"},
+ {"id":"editor","text":"संकलन : ईशान केदार देसाई","source":"Poster 1"},
+ {"id":"dates","text":"२८ आणि २९ जानेवारी २०२७","source":"Plan doc 3 Dec 2026 (UNCONFIRMED on any poster)"},
+ {"id":"venue","text":"गणेश कला क्रीडा मंच, स्वारगेट, पुणे","source":"Plan doc 3 Dec 2026 (Marathi spelling to confirm)"}
+]
