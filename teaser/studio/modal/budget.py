@@ -19,17 +19,27 @@ import json
 import sys
 from pathlib import Path
 
-# USD per GPU hour, Modal list price (per-second billing)
-GPU_USD_PER_H = {"L40S": 1.95, "A100-80GB": 2.50, "H100": 3.95}
-CPU_MEM_FACTOR = 1.10        # CPU cores and memory billed beside the GPU
-CPU_FETCH_USD_PER_H = 0.25   # the CPU-only model download container (4 cores, 8 GiB), generous
+# Modal list prices, read from modal.com/pricing on 4 Dec 2026 (per second; verify before a run)
+GPU_USD_PER_S = {"L40S": 0.000553, "A100-80GB": 0.000747, "H100": 0.001192}
+GPU_USD_PER_H = {k: v * 3600 for k, v in GPU_USD_PER_S.items()}
+CPU_USD_PER_CORE_S = 0.0000131      # physical core
+MEM_USD_PER_GIB_S = 0.00000222
+VOLUME_USD_PER_GIB_MONTH = 0.09     # after 1 TiB a month free: our ~130 GB of weights cost nothing
+EGRESS_USD_PER_GIB = 0.04           # after the plan's included egress; results are a few hundred MB
+# what our containers request (ayodhya_lab.py uses these numbers, so the estimate matches the bill)
+GPU_CPU_CORES, GPU_MEM_GIB = 4, 32
+FETCH_CPU_CORES, FETCH_MEM_GIB = 4, 8
+MARGIN = 1.10                       # billing above the request, image build, rounding
+CPU_MEM_FACTOR = 1 + (GPU_CPU_CORES * CPU_USD_PER_CORE_S + GPU_MEM_GIB * MEM_USD_PER_GIB_S) / GPU_USD_PER_S["L40S"]
+CPU_FETCH_USD_PER_H = (FETCH_CPU_CORES * CPU_USD_PER_CORE_S + FETCH_MEM_GIB * MEM_USD_PER_GIB_S) * 3600
+FETCH_GB_PER_S = 0.15               # conservative download speed from Hugging Face into the volume
 COLD_START_S = 150           # container start, ComfyUI start, first import
 MODEL_SWITCH_S = 60          # loading a different model set from the volume
 SAFETY = 1.25                # every case estimate is padded by this
 
 # planning seconds per case on an L40S, at the app's default size
 APP_S = {
-    "z-image": 15, "create-image": 60, "cinema-studio": 60, "character": 75, "edit-image": 60,
+    "z-image": 15, "qwen-edit": 60, "create-image": 60, "cinema-studio": 60, "character": 75, "edit-image": 60,
     "video": 90, "transitions": 110,
     "camera-moves": 400, "upscale-video": 600,
     "wan22-i2v": 360,    # 4-step LoRA, 720x1280, 81 frames; full 20+20 steps is ~5x
@@ -51,7 +61,14 @@ def case_seconds(case: dict, gpu: str = "L40S") -> float:
 
 
 def usd(seconds: float, gpu: str) -> float:
-    return seconds / 3600 * GPU_USD_PER_H[gpu] * CPU_MEM_FACTOR
+    """GPU + the container's CPU and memory, with the margin."""
+    per_s = GPU_USD_PER_S[gpu] + GPU_CPU_CORES * CPU_USD_PER_CORE_S + GPU_MEM_GIB * MEM_USD_PER_GIB_S
+    return seconds * per_s * MARGIN
+
+
+def fetch_usd(gb: float) -> float:
+    """The CPU container that downloads weights (only files not yet in the volume)."""
+    return (gb / FETCH_GB_PER_S + 120) * CPU_FETCH_USD_PER_H / 3600 * MARGIN
 
 
 def plan(cases: list[dict], gpu: str = "L40S") -> dict:
@@ -69,7 +86,7 @@ def plan(cases: list[dict], gpu: str = "L40S") -> dict:
 
 def hard_timeout_s(budget_usd: float, gpu: str) -> int:
     """The longest a GPU container may live on this budget: Modal kills it at this point."""
-    return int(budget_usd / (GPU_USD_PER_H[gpu] * CPU_MEM_FACTOR) * 3600)
+    return int(budget_usd / usd(1, gpu))
 
 
 def main(argv=None) -> int:

@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/app.schema.json",
+  "id": "qwen-edit",
+  "name": "Qwen Edit",
+  "section": "image",
+  "pack": "image-qwen-edit",
+  "status": "ready",
+  "summary": "Edit an image by instruction with Qwen-Image-Edit 2509 (Apache-2.0), keeping composition: gold to living, costume continuity.",
+  "workflow": "workflow.api.json",
+  "source": {
+    "template": "image_qwen_image_edit_2509.json",
+    "notes": "Official ComfyUI template image_qwen_image_edit_2509; save node switched to SaveImage, VAE from Comfy-Org/Qwen-Image_ComfyUI (Apache-2.0)."
+  },
+  "inputs": [
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Image",
+      "required": true,
+      "bind": [
+        {
+          "node": "78",
+          "field": "image"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "required": true,
+      "default": "",
+      "bind": [
+        {
+          "node": "433:111",
+          "field": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "steps_fast",
+      "type": "slider",
+      "label": "Steps (Lightning)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "bind": [
+        {
+          "node": "433:436",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "id": "cfg",
+      "type": "slider",
+      "label": "CFG",
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "default": 1,
+      "bind": [
+        {
+          "node": "433:437",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "slider",
+      "label": "Steps",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "bind": [
+        {
+          "node": "433:438",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "id": "cfg2",
+      "type": "slider",
+      "label": "CFG",
+      "min": 0,
+      "max": 8,
+      "step": 0.05,
+      "default": 4,
+      "bind": [
+        {
+          "node": "433:439",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "id": "enable_lightning_lora",
+      "type": "toggle",
+      "label": "Enable Lightning LoRA",
+      "default": true,
+      "bind": [
+        {
+          "node": "433:443",
+          "field": "value"
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "type": "seed",
+      "label": "Seed",
+      "default": -1,
+      "help": "-1 picks a random seed",
+      "bind": [
+        {
+          "node": "433:3",
+          "field": "seed"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "node": "469",
+      "type": "image",
+      "label": "Edited image"
+    }
+  ],
+  "models": [
+    {
+      "repo": "Comfy-Org/Qwen-Image-Edit_ComfyUI",
+      "file": "split_files/diffusion_models/qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+      "dir": "diffusion_models",
+      "gb": 20.43,
+      "phase": "denoise",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+      "file": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "dir": "text_encoders",
+      "gb": 9.38,
+      "phase": "encode",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+      "file": "split_files/vae/qwen_image_vae.safetensors",
+      "dir": "vae",
+      "gb": 0.25,
+      "phase": "decode",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "lightx2v/Qwen-Image-Lightning",
+      "file": "Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "dir": "loras",
+      "gb": 0.85,
+      "phase": "denoise",
+      "license": "Apache-2.0"
+    }
+  ]
+}

@@ -86,7 +86,8 @@ def _missing(models: list[dict]) -> dict[str, str]:
 
 
 @app.function(image=image, volumes={"/models": models_volume}, secrets=[hf_secret],
-              cpu=4, memory=8192, timeout=3 * 3600, retries=0, max_containers=1)
+              cpu=budget.FETCH_CPU_CORES, memory=budget.FETCH_MEM_GIB * 1024, timeout=3 * 3600, retries=0,
+              max_containers=1)
 def fetch(cases: list[dict]) -> dict:
     """CPU only: download every weight file the cases need into the persistent volume."""
     from core import models_for_cases
@@ -96,12 +97,14 @@ def fetch(cases: list[dict]) -> dict:
     if fetched:
         models_volume.commit()
     gb = sum(m.get("gb", 0) for m in needed)
-    return {"files": len(needed), "gb": round(gb, 1), "fetched": fetched, "failed": failed,
-            "seconds": round(time.time() - t0)}
+    got = set(fetched)
+    fetched_gb = sum(m.get("gb", 0) for m in needed if m["file"].rsplit("/", 1)[-1] in got)
+    return {"files": len(needed), "gb": round(gb, 1), "fetched": fetched, "fetched_gb": round(fetched_gb, 1),
+            "failed": failed, "seconds": round(time.time() - t0)}
 
 
 @app.function(image=image, gpu=GPU, volumes={"/models": models_volume, "/lab": lab_volume},
-              timeout=HARD_TIMEOUT_S, retries=0, max_containers=1, scaledown_window=2)
+              cpu=budget.GPU_CPU_CORES, memory=budget.GPU_MEM_GIB * 1024, timeout=HARD_TIMEOUT_S, retries=0, max_containers=1, scaledown_window=2)
 def run(cases: list[dict], run_id: str, assets: dict[str, bytes], budget_usd: float) -> dict:
     from core import Lab, in_run_order, models_for_cases
     t0 = time.time()
@@ -224,28 +227,82 @@ def _download(run_id: str) -> Path:
     return dest
 
 
+LEDGER = STUDIO / "bench" / "spend_ledger.json"
+TOTAL_CAP_USD = float(os.environ.get("AYODHYA_TOTAL_CAP_USD", "7.0"))   # the user's authorised total
+
+
+def _ledger() -> dict:
+    if LEDGER.exists():
+        return json.loads(LEDGER.read_text(encoding="utf-8"))
+    return {"cap_usd": TOTAL_CAP_USD, "batches": []}
+
+
+def _modal_cli(*args: str) -> str:
+    import subprocess
+    try:
+        r = subprocess.run(["modal", *args], capture_output=True, text=True, timeout=120)
+        return r.stdout if r.returncode == 0 else f"(modal {' '.join(args)} failed: {r.stderr.strip()[:300]})"
+    except Exception as e:
+        return f"(modal {' '.join(args)} unavailable: {e})"
+
+
 @app.local_entrypoint()
 def main(cases: str = str(STUDIO / "bench" / "cases.round1.json"), only: str = "",
-         budget_usd: float = BUDGET_USD, run_id: str = "", yes: bool = False):
+         budget_usd: float = BUDGET_USD, run_id: str = "", batch: str = "", yes: bool = False):
+    """budget_usd is this batch's limit for everything it bills: the weight download and the GPU container."""
     chosen = _load(cases, only)
     if budget_usd > BUDGET_USD:
         raise SystemExit(f"--budget-usd {budget_usd} is above AYODHYA_BUDGET_USD={BUDGET_USD}, which sets "
                          f"Modal's hard timeout. Launch with AYODHYA_BUDGET_USD={budget_usd} instead.")
+    led = _ledger()
+    spent = sum(b["charged_usd"] for b in led["batches"])
+    if spent + budget_usd > TOTAL_CAP_USD + 1e-9:
+        raise SystemExit(f"refused: ${spent:.2f} already recorded + this batch's ${budget_usd:.2f} would pass the "
+                         f"authorised total of ${TOTAL_CAP_USD:.2f}. Ask the user before raising it.")
     p = budget.plan(chosen, GPU)
-    print(f"{p['cases']} cases on {GPU}: estimate ~${p['usd']:.2f} of GPU, budget ${budget_usd:.2f}, "
-          f"Modal hard timeout {HARD_TIMEOUT_S // 60} min")
+    print(f"{p['cases']} cases on {GPU}: estimate ~${p['usd']:.2f} GPU+CPU+memory; batch limit ${budget_usd:.2f}; "
+          f"recorded so far ${spent:.2f} of ${TOTAL_CAP_USD:.2f}")
     if p["usd"] > budget_usd and not yes:
-        raise SystemExit("estimate is above the budget: choose fewer cases (--only), raise the approved "
-                         "budget, or pass --yes to run until the budget stops it")
+        raise SystemExit("estimate is above the batch limit: choose fewer cases (--only) or a smaller size")
     assets = _assets(chosen)
+    t_fetch = time.time()
     f = fetch.remote(chosen)
-    print(f"weights: {f['files']} files, {f['gb']} GB, {len(f['fetched'])} downloaded in {f['seconds']}s")
+    fetch_usd = (time.time() - t_fetch + 60) * (budget.FETCH_CPU_CORES * budget.CPU_USD_PER_CORE_S
+                                               + budget.FETCH_MEM_GIB * budget.MEM_USD_PER_GIB_S) * budget.MARGIN
+    print(f"weights: {f['files']} files, {f['gb']} GB in the volume, {f['fetched_gb']} GB downloaded now "
+          f"in {f['seconds']}s (~${fetch_usd:.3f} CPU)")
     for name, why in f["failed"].items():
         print(f"  missing {name}: {why}")
     run_id = run_id or time.strftime("r%Y%m%d-%H%M%S")
-    summary = run.remote(chosen, run_id, assets, budget_usd)
-    print(json.dumps(summary, indent=2))
-    _download(run_id)
+    gpu_limit = round(budget_usd - fetch_usd, 3)
+    if gpu_limit <= 0.05:
+        raise SystemExit("the download used the batch limit; nothing more runs")
+    try:
+        summary = run.remote(chosen, run_id, assets, gpu_limit)
+    except Exception as e:   # watchdog exit or Modal timeout: charge the whole GPU limit to be safe
+        summary = {"run_id": run_id, "error": f"{type(e).__name__}: {e}", "usd_estimate": gpu_limit}
+    try:
+        dest = _download(run_id)
+    except Exception as e:
+        print(f"nothing to download: {e}")
+        dest = STUDIO / "bench" / "results" / run_id
+    charged = round(fetch_usd + summary.get("usd_estimate", gpu_limit), 3)
+    entry = {"batch": batch or run_id, "run_id": run_id, "date": time.strftime("%Y-%m-%d %H:%M"), "gpu": GPU,
+             "cases": [c["id"] for c in chosen], "limit_usd": budget_usd, "fetch_usd": round(fetch_usd, 3),
+             "gpu_seconds": summary.get("gpu_seconds"), "gpu_container_usd": summary.get("usd_estimate"),
+             "charged_usd": charged, "ok": summary.get("ok"), "failed": summary.get("failed"),
+             "skipped": summary.get("skipped"), "stopped": summary.get("stopped"), "error": summary.get("error")}
+    led["batches"].append(entry)
+    led["recorded_total_usd"] = round(sum(b["charged_usd"] for b in led["batches"]), 3)
+    LEDGER.write_text(json.dumps(led, indent=1), encoding="utf-8")
+    # what Modal itself bills (may lag by an hour or so) and proof that nothing is left running
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "modal_billing_today.txt").write_text(_modal_cli("billing", "report", "--for", "today", "--show-resources"),
+                                                  encoding="utf-8")
+    (dest / "modal_apps_after.txt").write_text(_modal_cli("app", "list"), encoding="utf-8")
+    print(json.dumps(entry, indent=1))
+    print(f"recorded total ${led['recorded_total_usd']:.2f} of ${TOTAL_CAP_USD:.2f}; Modal's own bill: "
+          f"{dest / 'modal_billing_today.txt'}")
 
 
 @app.local_entrypoint()
