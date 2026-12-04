@@ -2,6 +2,21 @@
 
 Owner: executive-creative-director. Newest first. A decision is final only when the user has approved it.
 
+## Decided by the user (final master directive, 4 Dec 2026)
+
+| ID | Decision |
+| --- | --- |
+| D1 | Master format is **9:16 vertical**, 90 s; 30 s and 15 s cuts; 4K where achievable |
+| D2 | Visual identity: ancient Indian gold relief + cosmic grandeur (midnight blue, gold particles) + living photoreal world + monumental cinematography; relief-to-life to be explored as the signature motif |
+| D3 | Shri Ram: dignity and restraint (silhouettes, rear angles, hands, bow, partial facial reveals), but not visually repetitive (supersedes G2) |
+| D4 | No demolition, riot, communal or political imagery; "two Deepotsavs" only as a creative possibility until the director confirms (narrows G1) |
+| D5 | Final narration by a professional human Marathi voice artist; synthetic voice only for temp and comparison (closes G5) |
+| D6 | Original score: orchestra + live shehnai, shankh, dhol, bells, vocal textures; rights documented per asset (closes G7) |
+| D7 | 800-credit test allocation approved for sheets, style tests, model comparison and a limited proof of concept; no subscription or extra charges without approval (G6, first tranche) |
+| D8 | Official अयोध्या title animation and sun mark are the source of truth; not to be redesigned |
+| D9 | The theatre is revealed only at the end; the first 60–70 s must not feel like an advert (G4 resolved in this direction) |
+| D10 | All Marathi copy reviewed by a competent human Marathi reviewer before release |
+
 ## Awaiting the user (raised 4 Dec 2026)
 
 | ID | Decision | Recommendation |

@@ -38,7 +38,7 @@ Character + environment sheets (Nano Banana Pro) ─► LOCK ─► Keyframes pe
 | 8 | Finishing | 4K (native for heroes, upscale for the rest), grade, titles, mix | QA full pass | upscale credits |
 | 9 | Versions and delivery | All deliverables in §5 | **You** | none |
 
-## 3. Proposed shape of the 90 seconds (for approval — not the script)
+## 3. Proposed shape of the 90 seconds (superseded by `creative/GATE1_CREATIVE_DEVELOPMENT.md` §4)
 
 | Time | Beat | What the audience feels |
 | --- | --- | --- |
@@ -66,8 +66,8 @@ Decision G1.
 
 | # | Deliverable | Spec |
 | --- | --- | --- |
-| 1 | 90 s master | 3840×2160, 24 fps, ProRes 422 HQ + H.264/H.265 high-bitrate; stereo 48 kHz/24-bit; -24 LKFS (master) |
-| 2 | 4K master | As above. Native 4K for hero shots, Topaz for the rest. If a shot cannot hold 4K it is flagged in QC rather than passed off |
+| 1 | 90 s master (**9:16 vertical**, decision D1) | 2160×3840 where shots hold 4K, else 1080×1920; 24 fps; ProRes 422 HQ + high-bitrate H.265; stereo 48 kHz/24-bit; -14 LUFS social, -24 LKFS archive |
+| 2 | 4K master and clean master (no event information) | As above. Native 4K for hero shots, Topaz for the rest. If a shot cannot hold 4K it is flagged in QC rather than passed off |
 | 3 | Instagram Reel | 1080×1920, 30 fps, H.264, -14 LUFS, safe zones for Reels UI; re-framed per shot, with separate vertical generations where cropping fails |
 | 4 | 30 s version | 16:9 and 9:16 |
 | 5 | 15 s teaser | 16:9 and 9:16, six-second hook first |
