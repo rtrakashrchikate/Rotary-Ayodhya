@@ -1,0 +1,123 @@
+name: Ayodhya Modal batch
+# Runs one benchmark batch on Modal, or pulls a finished run back, and hands the outputs to the Claude session
+# ENCRYPTED: the bundle is encrypted on the runner to the age public key in teaser/studio/bench/handoff.age.pub,
+# whose private key exists only in the Claude session, so this public repo never holds readable media or logs.
+# Spending: the runner's own limits (per-case check, watchdog, Modal timeout) plus the ledger on the Modal volume,
+# which refuses any batch that would take the recorded total past AYODHYA_TOTAL_CAP_USD (the user's US$7).
+"on":
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "run = generate a batch; pull = fetch a finished run; record = add a cost to the ledger"
+        type: choice
+        options: [pull, run, record]
+        default: pull
+      source_sha:
+        description: "Commit of the runner and batch files to use (full SHA)"
+        required: true
+      cases:
+        description: "Batch file for run, e.g. teaser/studio/bench/cases.b1.json"
+        default: ""
+      budget_usd:
+        description: "Batch limit in USD for run (max 2.00 per dispatch)"
+        default: "0"
+      run_id:
+        description: "Run id for pull or record (e.g. ci-smoke-47292323771)"
+        default: ""
+      batch:
+        description: "Batch name (B1, B2, ...) for run or record"
+        default: ""
+      record_usd:
+        description: "Cost to record, from Modal's bill (record only)"
+        default: "0"
+permissions: {}
+concurrency:
+  group: ayodhya-modal
+  cancel-in-progress: false
+jobs:
+  batch:
+    if: github.repository == 'rtrakashrchikate/Rotary-Ayodhya' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      AYODHYA_GPU: L40S
+      AYODHYA_TOTAL_CAP_USD: '7.0'
+      AYODHYA_HF: '0'
+      ACTION: ${{ inputs.action }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      CASES: ${{ inputs.cases }}
+      BUDGET: ${{ inputs.budget_usd }}
+      RUN_ID_IN: ${{ inputs.run_id }}
+      BATCH: ${{ inputs.batch }}
+      RECORD_USD: ${{ inputs.record_usd }}
+    steps:
+      - name: Check inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "source_sha must be a full commit SHA"; exit 1; }
+          [[ "$BUDGET" =~ ^[0-9]+(\.[0-9]+)?$ && "$RECORD_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "bad amount"; exit 1; }
+          python3 -c "import os,sys; b=float(os.environ['BUDGET']); sys.exit(0 if b <= 2.0 else 'budget_usd above 2.00 per dispatch')"
+          [[ -z "$CASES" || "$CASES" =~ ^teaser/studio/bench/cases\.[a-z0-9_]+\.json$ ]] || { echo "bad cases path"; exit 1; }
+          [[ -z "$RUN_ID_IN" || "$RUN_ID_IN" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "bad run_id"; exit 1; }
+          [[ -z "$BATCH" || "$BATCH" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "bad batch"; exit 1; }
+      - name: Prepare pinned source and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --no-checkout https://github.com/rtrakashrchikate/Rotary-Ayodhya.git studio
+          git -C studio fetch --quiet origin "$SOURCE_SHA"
+          git -C studio checkout --quiet --detach "$SOURCE_SHA"
+          FREEFIELD_DIR="$RUNNER_TEMP/freefield"
+          echo "FREEFIELD_DIR=$FREEFIELD_DIR" >> "$GITHUB_ENV"
+          git clone --quiet --no-checkout https://github.com/neuregex/freefield.git "$FREEFIELD_DIR"
+          git -C "$FREEFIELD_DIR" checkout --quiet --detach b9540bc7e65c17efa1d3a0a68fc931fd544e5ccb
+          python3 -m venv "$RUNNER_TEMP/modal-venv"
+          "$RUNNER_TEMP/modal-venv/bin/pip" -q --disable-pip-version-check install modal==1.7.0
+          echo "$RUNNER_TEMP/modal-venv/bin" >> "$GITHUB_PATH"
+          sudo apt-get -qq update && sudo apt-get -qq install -y age > /dev/null
+      - name: Modal
+        working-directory: studio
+        shell: bash
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -euo pipefail
+          : "${MODAL_TOKEN_ID:?Set the Modal token ID in GitHub Actions secrets}"
+          : "${MODAL_TOKEN_SECRET:?Set the Modal token secret in GitHub Actions secrets}"
+          LOG="$RUNNER_TEMP/modal.log"
+          case "$ACTION" in
+            run)
+              [[ -n "$CASES" ]] || { echo "cases is required for run"; exit 1; }
+              RUN_ID="ci-${BATCH:-batch}-${GITHUB_RUN_ID}"
+              AYODHYA_BUDGET_USD="$BUDGET" modal run teaser/studio/modal/ayodhya_lab.py::main --cases "$CASES" \
+                --budget-usd "$BUDGET" --batch "${BATCH:-batch}" --run-id "$RUN_ID" > "$LOG" 2>&1 || echo "run exited non-zero (see the encrypted log)"
+              modal run teaser/studio/modal/ayodhya_lab.py::pull --run-id "$RUN_ID" >> "$LOG" 2>&1 || true ;;
+            pull)
+              [[ -n "$RUN_ID_IN" ]] || { echo "run_id is required for pull"; exit 1; }
+              RUN_ID="$RUN_ID_IN"
+              modal run teaser/studio/modal/ayodhya_lab.py::pull --run-id "$RUN_ID" > "$LOG" 2>&1 || echo "pull exited non-zero" ;;
+            record)
+              [[ -n "$RUN_ID_IN" && -n "$BATCH" ]] || { echo "run_id and batch are required for record"; exit 1; }
+              RUN_ID="$RUN_ID_IN"
+              modal run teaser/studio/modal/ayodhya_lab.py::record --run-id "$RUN_ID" --batch "$BATCH" \
+                --charged-usd "$RECORD_USD" --note "recorded from Modal's bill" > "$LOG" 2>&1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/bundle"
+          cp "$LOG" "$RUNNER_TEMP/bundle/"
+          [[ -d "teaser/studio/bench/results/$RUN_ID" ]] && cp -r "teaser/studio/bench/results/$RUN_ID" "$RUNNER_TEMP/bundle/"
+          [[ -f teaser/studio/bench/spend_ledger.json ]] && cp teaser/studio/bench/spend_ledger.json "$RUNNER_TEMP/bundle/"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/bundle.tgz" bundle
+          age -R teaser/studio/bench/handoff.age.pub -o "$RUNNER_TEMP/ayodhya-$RUN_ID.tgz.age" "$RUNNER_TEMP/bundle.tgz"
+          rm -rf "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/bundle.tgz" "$LOG"
+          echo "ARTIFACT=ayodhya-$RUN_ID" >> "$GITHUB_ENV"
+          echo "BUNDLE=$RUNNER_TEMP/ayodhya-$RUN_ID.tgz.age" >> "$GITHUB_ENV"
+          echo "Encrypted bundle ready for the Claude session; nothing readable is uploaded."
+      - name: Upload encrypted bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: ${{ env.BUNDLE }}
+          retention-days: 3
+          if-no-files-found: error
