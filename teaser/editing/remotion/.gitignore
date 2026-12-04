@@ -6,3 +6,6 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 public/proof/
+public/teaser/
+public/t45/*.mp4
+public/t45/*.wav
