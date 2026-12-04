@@ -1,0 +1,63 @@
+name: Ayodhya Modal smoke test
+"on":
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ayodhya-modal-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.repository == 'rtrakashrchikate/Rotary-Ayodhya' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      FREEFIELD_DIR: ${{ runner.temp }}/freefield
+      AYODHYA_GPU: L40S
+      AYODHYA_BUDGET_USD: '0.65'
+      AYODHYA_TOTAL_CAP_USD: '0.65'
+      AYODHYA_HF: '0'
+    steps:
+      - name: Prepare pinned production source and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --no-checkout https://github.com/rtrakashrchikate/Rotary-Ayodhya.git studio
+          git -C studio checkout --quiet --detach f2e6903b24561207a2d26710310c117db39860f0
+          git clone --quiet --no-checkout https://github.com/neuregex/freefield.git "$FREEFIELD_DIR"
+          git -C "$FREEFIELD_DIR" checkout --quiet --detach b9540bc7e65c17efa1d3a0a68fc931fd544e5ccb
+          python3 -m venv "$RUNNER_TEMP/modal-venv"
+          "$RUNNER_TEMP/modal-venv/bin/pip" -q --disable-pip-version-check install modal==1.7.0
+          echo "$RUNNER_TEMP/modal-venv/bin" >> "$GITHUB_PATH"
+      - name: Check pinned runner without creating a Modal app
+        working-directory: studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I teaser/studio/modal/budget.py teaser/studio/bench/cases.b0.json --budget-usd "$AYODHYA_BUDGET_USD"
+          modal run teaser/studio/modal/ayodhya_lab.py::main --help
+      - name: Run one still and one clip on Modal
+        working-directory: studio
+        shell: bash
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -euo pipefail
+          : "${MODAL_TOKEN_ID:?Set the Modal token ID in GitHub Actions secrets}"
+          : "${MODAL_TOKEN_SECRET:?Set the Modal token secret in GitHub Actions secrets}"
+          run_id="ci-smoke-${GITHUB_RUN_ID}"
+          # The source repo is public. Keep render logs and media out of GitHub.
+          if ! modal run teaser/studio/modal/ayodhya_lab.py::main \
+            --cases teaser/studio/bench/cases.b0.json --budget-usd "$AYODHYA_BUDGET_USD" \
+            --batch B0 --run-id "$run_id" > "$RUNNER_TEMP/ayodhya-modal.log" 2>&1; then
+            echo 'The Modal command failed. Inspect the Modal dashboard for details before any new dispatch.'
+            exit 1
+          fi
+          python - "$run_id" <<'PY'
+          import json, pathlib, sys
+          dest = pathlib.Path("teaser/studio/bench/results") / sys.argv[1]
+          summary = json.loads((dest / "summary.json").read_text())
+          if summary.get("ok") != 2:
+              raise SystemExit("Smoke test incomplete; inspect the Modal dashboard.")
+          print("Two cases passed. Outputs remain in the Modal volume; nothing uploaded to GitHub.")
+          PY
