@@ -1,0 +1,275 @@
+{
+  "$schema": "../../schema/app.schema.json",
+  "id": "wan22-flf",
+  "name": "Wan 2.2 First and Last Frame (A14B)",
+  "section": "video",
+  "pack": "wan22-flf",
+  "status": "ready",
+  "summary": "Wan 2.2 A14B first and last frame (official ComfyUI template), 720x1280 9:16 default, Apache-2.0.",
+  "workflow": "workflow.api.json",
+  "source": {
+    "template": "video_wan2_2_14B_flf2v.json",
+    "notes": "Imported by tools/import_workflow.py: check every input and model before marking it ready. Models with repo TODO/unknown: find their Hugging Face repo, path and size, then run python tools/catalog.py all."
+  },
+  "inputs": [
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Image",
+      "required": true,
+      "bind": [
+        {
+          "node": "80",
+          "field": "image"
+        }
+      ]
+    },
+    {
+      "id": "image2",
+      "type": "image",
+      "label": "Image",
+      "required": true,
+      "bind": [
+        {
+          "node": "89",
+          "field": "image"
+        }
+      ]
+    },
+    {
+      "id": "negative",
+      "type": "textarea",
+      "label": "Negative prompt",
+      "default": "oversaturated, overexposed, static, blurry details, subtitles, text, watermark, logo, painting, cartoon, CGI, plastic skin, wax figure, worst quality, low quality, JPEG artifacts, ugly, deformed, extra fingers, bad hands, bad face, malformed limbs, fused fingers, frozen frame, cluttered background, three legs, crowd in background, walking backwards",
+      "bind": [
+        {
+          "node": "78",
+          "field": "text"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "type": "textarea",
+      "label": "Prompt",
+      "required": true,
+      "default": "",
+      "bind": [
+        {
+          "node": "90",
+          "field": "text"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "slider",
+      "label": "Steps (1)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "bind": [
+        {
+          "node": "84",
+          "field": "steps"
+        }
+      ]
+    },
+    {
+      "id": "steps2",
+      "type": "slider",
+      "label": "Steps (2)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "bind": [
+        {
+          "node": "87",
+          "field": "steps"
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "type": "seed",
+      "label": "Seed",
+      "default": -1,
+      "help": "-1 picks a random seed",
+      "bind": [
+        {
+          "node": "84",
+          "field": "noise_seed"
+        },
+        {
+          "node": "87",
+          "field": "noise_seed"
+        }
+      ]
+    },
+    {
+      "id": "width",
+      "type": "select",
+      "label": "Width",
+      "default": 720,
+      "options": [
+        {
+          "value": 480,
+          "label": "480 px"
+        },
+        {
+          "value": 544,
+          "label": "544 px"
+        },
+        {
+          "value": 640,
+          "label": "640 px"
+        },
+        {
+          "value": 720,
+          "label": "720 px"
+        },
+        {
+          "value": 832,
+          "label": "832 px"
+        },
+        {
+          "value": 960,
+          "label": "960 px"
+        },
+        {
+          "value": 1088,
+          "label": "1088 px"
+        },
+        {
+          "value": 1280,
+          "label": "1280 px"
+        }
+      ],
+      "bind": [
+        {
+          "node": "81",
+          "field": "width"
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Height",
+      "default": 1280,
+      "options": [
+        {
+          "value": 480,
+          "label": "480 px"
+        },
+        {
+          "value": 544,
+          "label": "544 px"
+        },
+        {
+          "value": 640,
+          "label": "640 px"
+        },
+        {
+          "value": 720,
+          "label": "720 px"
+        },
+        {
+          "value": 832,
+          "label": "832 px"
+        },
+        {
+          "value": 960,
+          "label": "960 px"
+        },
+        {
+          "value": 1088,
+          "label": "1088 px"
+        },
+        {
+          "value": 1280,
+          "label": "1280 px"
+        }
+      ],
+      "bind": [
+        {
+          "node": "81",
+          "field": "height"
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "type": "select",
+      "label": "Length",
+      "default": 81,
+      "options": [
+        {
+          "value": 49,
+          "label": "49 frames"
+        },
+        {
+          "value": 81,
+          "label": "81 frames"
+        },
+        {
+          "value": 97,
+          "label": "97 frames"
+        },
+        {
+          "value": 121,
+          "label": "121 frames"
+        }
+      ],
+      "bind": [
+        {
+          "node": "81",
+          "field": "length"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "node": "83",
+      "type": "video",
+      "label": "Video"
+    }
+  ],
+  "models": [
+    {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "file": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dir": "text_encoders",
+      "gb": 6.74,
+      "phase": "encode",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "file": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "dir": "diffusion_models",
+      "gb": 14.29,
+      "phase": "denoise",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "file": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "dir": "diffusion_models",
+      "gb": 14.29,
+      "phase": "denoise",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "file": "split_files/vae/wan_2.1_vae.safetensors",
+      "dir": "vae",
+      "gb": 0.25,
+      "phase": "decode",
+      "license": "Apache-2.0"
+    }
+  ]
+}

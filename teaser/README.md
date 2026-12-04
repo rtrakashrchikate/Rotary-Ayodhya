@@ -12,6 +12,9 @@ organised by the Rotary Club of Pune Deccan Gymkhana for its ₹2.50 Cr charitab
 | `API_INTEGRATIONS.md` | Each tool, how it is reached (API, MCP or manual), credentials needed |
 | `research/TECHNOLOGY_COMPARISON.md` | Sourced comparison of generation, voice, music and finishing tools |
 | `studio/OPEN_SOURCE_STUDIO.md` | Open-source studio review (Freefield + ComfyUI), GPU costs, scenarios A/B/C, bake-off plan; tools in `studio/tools` |
+| `studio/modal/README.md` | GPU benchmark runner on Modal: account setup, spending controls, commands (RunPod fallback in `studio/runpod`) |
+| `studio/LICENCES.md` | Exact licence of every model checkpoint, and the questions before publishing FLUX or LTX output |
+| `studio/bench/` | Benchmark cases (round 1: 37 cases over the 8 priority tests) and, after runs, their results |
 | `documentation/ASSET_INVENTORY.md` | Every supplied file, what it shows, how it can be used |
 | `creative/DECISIONS.md` | Dated creative decisions by the executive creative director |
 

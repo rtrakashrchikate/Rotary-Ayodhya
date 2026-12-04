@@ -1,0 +1,9 @@
+# generated media stays out of git; results.jsonl and summary.json are committed
+results/**/*.mp4
+results/**/*.webm
+results/**/*.mov
+results/**/*.png
+results/**/*.jpg
+results/**/*.webp
+results/**/*.wav
+results/**/*.flac

@@ -1,18 +1,20 @@
-"""GPU-hour and cost model for the 15-video campaign. Every assumption is a named number below; change it here.
+"""GPU-hour and cost model for the 15-video campaign (the user's list of 4 Dec 2026, one footage library). Every assumption is a named number below; change it here.
 Usage: python3 -I tools/campaign_compute.py  -> prints the scenarios and writes data/campaign_compute.json
 Sources for speeds and prices are listed in OPEN_SOURCE_STUDIO.md. Nothing here has been measured by us yet:
 the bake-off (section 7 of the report) replaces these planning figures with our own timings."""
 import json, os
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# --- the slate: new generated seconds per video (PROPOSAL, not approved) ---
+# --- the slate: the 15 videos the user set on 4 Dec 2026 (length s, NEW generated seconds) ---
+# One reusable footage library feeds every video: each shot is generated once and recut, so a video only
+# adds the seconds no earlier video already holds. Countdown and booking reels are recuts plus Marathi
+# typography (Remotion), and the cause film uses the club's own photographs, so they add no generation.
 SLATE = [
-    ("V01 90 s master teaser", 70), ("V02 30 s cut", 5), ("V03 15 s teaser", 5),
-    ("V04 Ram reel 30 s", 20), ("V05 Sita reel 30 s", 20), ("V06 Lakshman reel 30 s", 20),
-    ("V07 Hanuman reel 30 s", 20), ("V08 Vanara host and setu reel 30 s", 20),
-    ("V09 Gift of Life cause film 30 s", 8), ("V10 Breathing Hope cause film 30 s", 8),
-    ("V11 Happy School cause film 30 s", 8), ("V12 countdown reel 20 s", 8),
-    ("V13 countdown reel 20 s", 8), ("V14 tickets / last seats reel 20 s", 8), ("V15 rath yatra invite 30 s", 10),
+    ("01 The Awakening", 10, 10), ("02 अयोध्या title reveal", 15, 5), ("03 Official cinematic teaser", 90, 70),
+    ("04 Shri Ram glimpse", 25, 15), ("05 Sita glimpse", 25, 20), ("06 Hanuman glimpse", 25, 15),
+    ("07 Kingdom of Ayodhya", 20, 10), ("08 Official theatrical trailer", 60, 25), ("09 Scale of the महानाट्य", 30, 10),
+    ("10 Rotary and the charitable cause", 30, 5), ("11 पुणेकरांनो, सज्ज व्हा!", 20, 5), ("12 Bookings open", 15, 0),
+    ("13 Seven days to go", 15, 0), ("14 Tomorrow", 15, 0), ("15 Event day", 10, 0),
 ]
 CLIP_S = 5                     # one generated clip covers 5 s of final picture (6 s generated with handles)
 # --- minutes of GPU per take (planning figures) ---
@@ -37,13 +39,14 @@ PRICES = {"Vast.ai median": (0.80, 1.93), "RunPod Community": (0.79, 2.69), "Mod
 # --- Higgsfield comparison: credits per final generated second, from our 90 s estimate (4,736.1 / 70) ---
 HF_CREDITS_PER_S = 4736.1 / 70
 
-new_s = sum(s for _, s in SLATE)
+new_s = sum(n for _, _, n in SLATE)
+run_s = sum(l for _, l, _ in SLATE)
 clips = new_s / CLIP_S
 l40s = (clips * LTX_TAKES * LTX_DRAFT_MIN_L40S + clips * WAN_FAST_TAKES * WAN_FAST_MIN_L40S
         + clips * UPSCALE_PASSES * UPSCALE_MIN_L40S + IMAGES * IMAGE_MIN_L40S + EDITS * EDIT_MIN_L40S) / 60 + AUDIO_H_L40S
 h100 = clips * HERO_SHARE * WAN_FULL_TAKES * WAN_FULL_MIN_H100 / 60 + LORAS * LORA_H_H100
 l40s, h100 = l40s * OVERHEAD, h100 * OVERHEAD
-out = {"new_generated_seconds": new_s, "clips": clips, "l40s_hours": round(l40s, 1), "h100_hours": round(h100, 1), "B": {}}
+out = {"videos": len(SLATE), "total_runtime_s": run_s, "new_generated_seconds": new_s, "clips": clips, "l40s_hours": round(l40s, 1), "h100_hours": round(h100, 1), "B": {}}
 for name, (pl, ph) in PRICES.items():
     sub = l40s * pl + h100 * ph + STORAGE_USD
     out["B"][name] = {"subtotal": round(sub), "with_reserve": round(sub / (1 - RESERVE))}

@@ -4,6 +4,32 @@
 Nothing was bought and no GPU was rented. Every "tested" below was run in this cloud container; every speed or price
 not marked *measured by us* comes from the repository's own published measurements or the sources at the end.
 
+## 0. Trial approved (4 Dec): what is ready, and the revised estimate
+
+The user approved the open-source architecture for a practical trial; Higgsfield stays suspended.
+Ready, at no cost:
+
+| Item | Where | State |
+| --- | --- | --- |
+| Wan 2.2 image-to-video and first/last-frame apps (official ComfyUI templates, Apache-2.0 weights) | `apps/wan22-i2v`, `apps/wan22-flf` | Pass Freefield's validator. **Not run on a GPU yet** |
+| Round-1 benchmark: 37 cases over the 8 priority tests, plus an Apache-only chain | `bench/round1.py` → `bench/cases.round1.json` | Valid against every app's inputs |
+| Modal runner with spending controls | `modal/ayodhya_lab.py`, `modal/budget.py`, `modal/README.md` | Loads and prices locally. **Not run on Modal: no account yet** |
+| RunPod fallback (self-stopping pod, wall-clock limit) | `runpod/pod_batch.sh` | Syntax-checked only |
+| Exact checkpoint licences | `LICENCES.md` | Checked on the model cards and licence texts |
+
+Round 1 is estimated at ~138 L40S minutes, **~US$4.94, US$7.06 with the 30% reserve**, inside Modal Starter's free
+US$30 a month. It replaces the US$25 bake-off of section 7.
+
+The campaign is now the user's 15 videos: 405 s of finished runtime. They are cut from one reusable
+footage library of about 190 s of newly generated picture (section 7 is superseded; the list is in
+`tools/campaign_compute.py`). Revised planning figures, to be replaced by round-1 measurements:
+
+| Scenario | Estimate | With 30% reserve |
+| --- | --- | --- |
+| B, open source | about 73 L40S h + 43 H100 h: US$162 on Vast.ai, US$194 on RunPod, US$333 on Modal | US$232 / US$277 / US$476 |
+| C, hybrid | ~3,200 Higgsfield credits plus GPU US$122–250 | — |
+| Higgsfield alone | ~12,900 credits | — |
+
 ## 1. Verdict
 
 - **Generation backbone: ComfyUI with Freefield's app workflows**, run on a rented GPU when needed.
@@ -100,7 +126,7 @@ includes.
 | Vast.ai | L40S ≈ $0.80/h median, H100 ≈ $1.93/h median, RTX 4090 ≈ $0.50/h | Marketplace, reliability varies | Cheapest; Freefield template |
 | RunPod Community | L40S ≈ $0.79/h, H100 SXM ≈ $2.69/h, RTX 4090 ≈ $0.34/h | Stable | Freefield one-click template |
 
-## 7. The 15-video campaign used for costing (a PROPOSAL, not an approved slate)
+## 7. The 15-video campaign used for costing (SUPERSEDED on 4 Dec by the user's list; see section 0)
 
 | # | Video | New generated seconds |
 |---|---|---|

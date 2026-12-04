@@ -1,39 +1,41 @@
 {
- "new_generated_seconds": 238,
- "clips": 47.6,
- "l40s_hours": 85.2,
- "h100_hours": 47.4,
+ "videos": 15,
+ "total_runtime_s": 405,
+ "new_generated_seconds": 190,
+ "clips": 38.0,
+ "l40s_hours": 73.4,
+ "h100_hours": 42.8,
  "B": {
   "Vast.ai median": {
-   "subtotal": 181,
-   "with_reserve": 258
+   "subtotal": 162,
+   "with_reserve": 232
   },
   "RunPod Community": {
-   "subtotal": 216,
-   "with_reserve": 308
+   "subtotal": 194,
+   "with_reserve": 277
   },
   "Modal": {
-   "subtotal": 375,
-   "with_reserve": 535
+   "subtotal": 333,
+   "with_reserve": 476
   }
  },
  "A": {
   "free_l40s_equiv_hours": 66,
-  "needed_l40s_equiv_hours": 180,
-  "share_covered": 0.37
+  "needed_l40s_equiv_hours": 159,
+  "share_covered": 0.41
  },
  "C": {
   "higgsfield_share_of_seconds": 0.25,
-  "higgsfield_credits_incl_reserve": 4026,
+  "higgsfield_credits_incl_reserve": 3214,
   "higgsfield_usd": "Ultra monthly x2 = $228 for 6,000 credits",
   "gpu_usd_subtotal": {
-   "Vast.ai median": 136,
-   "RunPod Community": 162,
-   "Modal": 281
+   "Vast.ai median": 122,
+   "RunPod Community": 146,
+   "Modal": 250
   }
  },
  "higgsfield_only": {
-  "credits_incl_reserve": 16103,
+  "credits_incl_reserve": 12855,
   "usd": "Ultra annual $540 (36,000 credits) or ~6 months Ultra monthly (~$750)"
  }
 }
