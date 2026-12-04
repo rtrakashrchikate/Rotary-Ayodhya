@@ -234,9 +234,22 @@ TOTAL_CAP_USD = float(os.environ.get("AYODHYA_TOTAL_CAP_USD", "7.0"))   # the us
 
 
 def _ledger() -> dict:
-    if LEDGER.exists():
-        return json.loads(LEDGER.read_text(encoding="utf-8"))
-    return {"cap_usd": TOTAL_CAP_USD, "batches": []}
+    """The spend ledger lives on the ayodhya-lab volume, so every run (this computer, CI) sees the same total."""
+    try:
+        led = json.loads(b"".join(lab_volume.read_file("/spend_ledger.json")).decode("utf-8"))
+    except Exception:
+        led = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {"batches": []}
+    led["cap_usd"] = TOTAL_CAP_USD
+    return led
+
+
+def _save_ledger(led: dict) -> None:
+    import io
+    data = json.dumps(led, indent=1).encode("utf-8")
+    with lab_volume.batch_upload(force=True) as up:
+        up.put_file(io.BytesIO(data), "/spend_ledger.json")
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_bytes(data)
 
 
 def _modal_cli(*args: str) -> str:
@@ -296,7 +309,7 @@ def main(cases: str = str(STUDIO / "bench" / "cases.round1.json"), only: str = "
              "skipped": summary.get("skipped"), "stopped": summary.get("stopped"), "error": summary.get("error")}
     led["batches"].append(entry)
     led["recorded_total_usd"] = round(sum(b["charged_usd"] for b in led["batches"]), 3)
-    LEDGER.write_text(json.dumps(led, indent=1), encoding="utf-8")
+    _save_ledger(led)
     # what Modal itself bills (may lag by an hour or so) and proof that nothing is left running
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "modal_billing_today.txt").write_text(_modal_cli("billing", "report", "--for", "today", "--show-resources"),
@@ -328,4 +341,23 @@ def prune(path: str):
 
 @app.local_entrypoint()
 def pull(run_id: str):
-    _download(run_id)
+    """Copy a run back, with the shared ledger and Modal's own billing report (no container is started)."""
+    dest = _download(run_id)
+    led = _ledger()
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(json.dumps(led, indent=1), encoding="utf-8")
+    (dest / "modal_billing_today.txt").write_text(_modal_cli("billing", "report", "--for", "today", "--show-resources"),
+                                                  encoding="utf-8")
+    (dest / "modal_billing_month.txt").write_text(_modal_cli("billing", "summary"), encoding="utf-8")
+    (dest / "modal_apps_after.txt").write_text(_modal_cli("app", "list"), encoding="utf-8")
+
+
+@app.local_entrypoint()
+def record(run_id: str, batch: str, charged_usd: float, note: str = ""):
+    """Add a batch to the shared ledger by hand (a run whose ledger entry was lost), from Modal's bill."""
+    led = _ledger()
+    led["batches"].append({"batch": batch, "run_id": run_id, "date": time.strftime("%Y-%m-%d %H:%M"),
+                           "charged_usd": charged_usd, "note": note})
+    led["recorded_total_usd"] = round(sum(b["charged_usd"] for b in led["batches"]), 3)
+    _save_ledger(led)
+    print(json.dumps(led, indent=1))
