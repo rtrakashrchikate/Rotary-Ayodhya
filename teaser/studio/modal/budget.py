@@ -6,8 +6,8 @@
 
 The expected seconds per app are planning numbers, not measurements of our cases: Freefield's own
 lab timings on an L40S where they exist (video 64-71 s, camera-moves 364 s, upscale-video 563 s,
-create-image 38-51 s), padded, and a scaled guess for the Wan 2.2 apps we added. Round 1 replaces
-them with the measured times in results.jsonl.
+create-image 38-51 s), padded, and a scaled guess for the Wan 2.2 apps we added. Calibrated on 4 Dec
+with the smoke test and batch 1 (results/ci-*/results.jsonl).
 
 Rates are list prices checked on 4 Dec 2026 (Modal per second; verify at modal.com/pricing before
 a run). Modal also bills the container's CPU and memory next to the GPU: CPU_MEM_FACTOR covers it.
@@ -39,11 +39,12 @@ SAFETY = 1.25                # every case estimate is padded by this
 
 # planning seconds per case on an L40S, at the app's default size
 APP_S = {
-    "z-image": 15, "qwen-edit": 60, "create-image": 60, "cinema-studio": 60, "character": 75, "edit-image": 60,
+    "z-image": 15, "qwen-edit": 30, "create-image": 60, "cinema-studio": 60, "character": 75, "edit-image": 60,
     "video": 90, "transitions": 110,
     "camera-moves": 400, "upscale-video": 600,
-    "wan22-i2v": 360,    # 4-step LoRA, 720x1280, 81 frames; full 20+20 steps is ~5x
-    "wan22-flf": 900,    # 20 steps split 10/10, 720x1280, 81 frames
+    # measured 4 Dec on Modal L40S: Wan 2.2 4-step 480x832 81 frames = 59 s (smoke test); scaled by pixels x1.5
+    "wan22-i2v": 200,    # 4-step LoRA, 720x1280, 81 frames; full 20+20 steps is ~5x
+    "wan22-flf": 1000,   # 20 steps split 10/10 with CFG (two passes a step), 720x1280, 81 frames
 }
 DEFAULT_S = 300
 GPU_SPEED = {"L40S": 1.0, "A100-80GB": 1.15, "H100": 1.9}   # rough throughput relative to an L40S

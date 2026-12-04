@@ -82,7 +82,79 @@ b1 = [
          "a wooden bow; his face stays turned away from the camera." + KEEP, 662),
 ]
 
-for name, cases in [("cases.b0.json", b0), ("cases.b1.json", b1)]:
+
+B1 = "ci-B1-47295127792"
+
+
+def flf(cid, first, last, motion, seed, w=544, h=960):
+    """Wan 2.2 first/last-frame (Apache-2.0), full 20 steps: a gold-to-life transformation between two locked frames."""
+    return {"id": cid, "app": "wan22-flf", "values": {"image": "lab:" + first, "image2": "lab:" + last,
+                                                     "prompt": motion, "width": w, "height": h, "frames": 81,
+                                                     "seed": seed}}
+
+
+def wan_a(cid, asset, motion, seed, w=720, h=1280):
+    c = wan(cid, "x", motion, seed, w, h)
+    c["values"]["image"] = "lab:" + asset
+    return c
+
+
+# Batch 2 (limit US$2.00), after inspecting batch 1 on 4 Dec. Approved keyframes are read from the Modal
+# volume (lab:<run_id>/<case>), so nothing is regenerated and no image enters the public repo. Inspection notes are in results/ci-B1-47295127792/REVIEW.md.
+SYAMA = ("Shri Ram of the Valmiki Ramayana in forest exile: a young prince with a very dark syama complexion, "
+         "deep blue-black skin tone, lean heroic build, long matted jata hair tied up in a topknot, simple bark-fibre "
+         "garments in earthy brown, a great wooden longbow in his left hand and a quiver of arrows on his back")
+AYO = ("Ancient Ayodhya of the Ramayana seen at golden dawn from a high palace balcony: a vast city of carved sandstone "
+       "and dark timber palaces with sloping tiled roofs, stepped stone towers and courtyards, great city walls and "
+       "gateways, the wide Sarayu river beside it with sandbanks and no buildings on its banks, morning mist and "
+       "smoke from hearths. An ancient city three thousand years ago: no modern buildings, no domes, no flags, no "
+       "banners, no electric lights, no cars, no people in modern dress, no text.")
+HAN = ("Hanuman of the Valmiki Ramayana, a mighty vanara warrior of immense strength and devotion, realistic "
+       "athletic primate anatomy, reddish-brown fur, a noble calm face, a long tail, crouched on a rocky mountain "
+       "ridge ready to leap, holding a traditional gada: a long wooden-handled mace with one large round fluted "
+       "metal head at the top, storm clouds, epic scale. Not cartoon, not comic, not a hammer.")
+b2 = [
+    # gold to life, motion between two locked frames
+    flf("f-eye-awaken", B1 + "/z-eye-gold", B1 + "/e-eye-living",
+        "Extreme macro: the hammered gold eye slowly comes alive, the gold iris turns into a living dark brown eye "
+        "with a moist surface, a diya flame flickers in the reflection, the gold lids and face stay metal, "
+        "very slow push-in, single continuous shot.", 801),
+    flf("f-ram-relief", B1 + "/z-ram-gold", B1 + "/e-ram-living",
+        "The gold relief figure of Shri Ram comes alive: gold turns to dark syama skin, real hair and bark cloth, "
+        "he draws the bowstring fully, the gold panel around him stays metal, warm flickering light, "
+        "single continuous shot.", 802),
+    # camera movement on approved keyframes (4-step, 720x1280)
+    wan_a("v-wall-push", B1 + "/z-wall-2", "Slow steady camera push toward the colossal gold relief wall, "
+          "the diya flame on the floor flickers, dust drifts through the air, light glints across the gold.", 811),
+    wan_a("v-ram-wind", B1 + "/z-ram-back-1", "Wind lifts his long hair and the bark cloth, he slowly raises the "
+          "great bow, the camera slowly arcs around him from behind, morning mist moves in the valley; his face "
+          "stays turned away.", 812),
+    # corrected stills (failed review): ancient Ayodhya, Hanuman's gada, eyes only, darker syama complexion
+    {"id": "z-ayodhya-3", "app": "z-image", "values": {"prompt": STYLE + AYO, "width": 768, "height": 1280, "steps": 8, "seed": 821}},
+    {"id": "z-ayodhya-4", "app": "z-image", "values": {"prompt": STYLE + AYO, "width": 768, "height": 1280, "steps": 8, "seed": 822}},
+    {"id": "z-hanuman-3", "app": "z-image", "values": {"prompt": STYLE + HAN, "width": 768, "height": 1280, "steps": 8, "seed": 831}},
+    {"id": "z-hanuman-4", "app": "z-image", "values": {"prompt": STYLE + HAN, "width": 768, "height": 1280, "steps": 8, "seed": 832}},
+    {"id": "z-eyes-crop", "app": "z-image", "values": {"prompt": STYLE + "Extreme close-up crop of only a pair of "
+     "calm compassionate dark eyes and eyebrows of a young man with very dark syama skin, a simple vertical tilak "
+     "between the brows, framed from the eyebrows to just below the eyes, nose and mouth outside the frame, diya "
+     "light flickering on the skin. No text.", "width": 1280, "height": 768, "steps": 8, "seed": 841}},
+    {"id": "z-ram-syama-1", "app": "z-image", "values": {"prompt": STYLE + SYAMA + ", seen from behind in rear "
+     "three-quarter view, standing on a rock above a misty forest valley at dawn, face turned away. No text.",
+     "width": 768, "height": 1280, "steps": 8, "seed": 611}},
+    {"id": "z-ram-syama-2", "app": "z-image", "values": {"prompt": STYLE + SYAMA + ", seen from behind in rear "
+     "three-quarter view, standing on a rock above a misty forest valley at dawn, face turned away. No text.",
+     "width": 768, "height": 1280, "steps": 8, "seed": 612}},
+    wan_a("v-ram-river", B1 + "/e-ram-river", "He walks slowly away from the camera into the mist along the "
+          "riverbank, reeds sway in the breeze, the camera follows gently.", 813),
+]
+
+# Batch 3 (written after inspecting batch 2): the Sarayu transformation, moved out of batch 2 to fit its limit.
+b3 = [
+    flf("f-sarayu", B1 + "/z-sarayu-gold", B1 + "/e-sarayu-real",
+        "The gold relief river melts into real flowing water: hammered gold waves become moving water, reeds sway, "
+        "mist drifts, the boats float, pre-dawn light, single continuous shot.", 803),
+]
+for name, cases in [("cases.b0.json", b0), ("cases.b1.json", b1), ("cases.b2.json", b2), ("cases.b3.json", b3)]:
     json.dump({"_about": "Generated by bench/batches.py", "cases": cases},
               open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(cases), "cases ->", name)

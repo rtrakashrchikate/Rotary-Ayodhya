@@ -126,7 +126,19 @@ def run(cases: list[dict], run_id: str, assets: dict[str, bytes], budget_usd: fl
     assets_dir = Path("/tmp/assets")
     assets_dir.mkdir(exist_ok=True)
     for name, data in assets.items():
+        (assets_dir / name).parent.mkdir(parents=True, exist_ok=True)
         (assets_dir / name).write_bytes(data)
+    # "lab:<run_id>/<case_id>" = the first output of an earlier run on the volume (kept out of the public repo)
+    for case in cases:
+        for k, v in list(case.get("values", {}).items()):
+            if isinstance(v, str) and v.startswith("lab:"):
+                src_dir = Path("/lab") / v[len("lab:"):]
+                files = sorted(p for p in src_dir.glob("*") if p.is_file() and p.suffix in (".png", ".mp4", ".webp"))
+                if not files:
+                    raise RuntimeError(f"{case['id']}: nothing at {src_dir}")
+                name = v[len("lab:"):].replace("/", "__") + files[0].suffix
+                shutil.copy(files[0], assets_dir / name)
+                case["values"][k] = "asset:" + name
     out_dir = Path("/lab") / run_id
     results, skipped, stopped = [], [], None
     proc = start_comfyui(8188, os.environ.get("AYODHYA_COMFY_ARGS", ""), log_path="/tmp/comfy.log")
