@@ -37,6 +37,15 @@ Price any plan for free:
    - outputs go to `ayodhya-lab`;
    - `::storage` lists both and `::prune` deletes a file or folder.
 
+## Where to run it
+
+Modal's client reaches Modal only over gRPC, and the outbound proxy of the Claude Code cloud environment
+does not carry gRPC (tested 4 Dec: the sign-in hangs before it reaches Modal). So run Modal from a computer
+with ordinary internet access:
+- the user's own computer, connected to the session through Remote Control (Claude desktop app, Settings,
+  Claude Code, Remote Control), so that Claude runs the commands there;
+- or the user running the commands below themselves.
+
 ## Connecting the account (the owner does this; never paste a token or card number into chat)
 
 1. **Create the Modal workspace** at modal.com.
