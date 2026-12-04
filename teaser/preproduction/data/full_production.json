@@ -1,0 +1,243 @@
+{
+ "quotes_2026_12_04": {
+  "kling_1080_per_s": 3.75,
+  "kling_4k_per_s": 9.0,
+  "sd_draft_6s": 18,
+  "sd_1080_6s": 96,
+  "veo_6s": 60,
+  "nbp_2k": 2,
+  "nbp_4k": 4
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "gen_s": 4,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 60.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 36.0
+  },
+  {
+   "id": "S02",
+   "gen_s": 5,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 75.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S03",
+   "gen_s": 5,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 75.0,
+   "seedance": 132,
+   "veo": 0,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S04",
+   "gen_s": 6,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 90.0,
+   "seedance": 0,
+   "veo": 60,
+   "final_4k": 54.0
+  },
+  {
+   "id": "S05",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S06",
+   "gen_s": 4,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 45.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 36.0
+  },
+  {
+   "id": "S07",
+   "gen_s": 5,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 56.25,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S08",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S09",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S10",
+   "gen_s": 7,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 78.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 63.0
+  },
+  {
+   "id": "S11",
+   "gen_s": 4,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 45.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 36.0
+  },
+  {
+   "id": "S12",
+   "gen_s": 5,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 56.25,
+   "seedance": 0,
+   "veo": 60,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S13",
+   "gen_s": 6,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 67.5,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 54.0
+  },
+  {
+   "id": "S14",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S15",
+   "gen_s": 6,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 90.0,
+   "seedance": 132,
+   "veo": 0,
+   "final_4k": 54.0
+  },
+  {
+   "id": "S16",
+   "gen_s": 5,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 56.25,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S18",
+   "gen_s": 5,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 75.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 45.0
+  },
+  {
+   "id": "S19",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S20",
+   "gen_s": 7,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 78.75,
+   "seedance": 132,
+   "veo": 0,
+   "final_4k": 63.0
+  },
+  {
+   "id": "S21",
+   "gen_s": 3,
+   "takes": 3,
+   "keyframes": 12,
+   "kling": 33.75,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 27.0
+  },
+  {
+   "id": "S23",
+   "gen_s": 4,
+   "takes": 4,
+   "keyframes": 12,
+   "kling": 60.0,
+   "seedance": 0,
+   "veo": 0,
+   "final_4k": 36.0
+  }
+ ],
+ "lines": {
+  "keyframes": 252,
+  "kling": 1211.25,
+  "seedance": 396,
+  "veo": 120,
+  "final_4k": 864.0,
+  "characters": 224,
+  "environments": 168,
+  "hero_frame_alternatives": 80
+ },
+ "subtotal": 3315.25,
+ "subtotal_without_native_4k": 2451.25,
+ "total_with_30pct_reserve": 4736.1,
+ "total_without_native_4k": 3501.8,
+ "not_quoted": [
+  "topaz_video upscale (quote tool refuses this model)",
+  "temp/final audio",
+  "music"
+ ],
+ "assumptions": "21 generated shots, 5 local; +1 s handles; 3 takes (4 for hero); Seedance challenger on 3 shots; Veo on 2; 4 keyframe candidates + 4K master per shot; reserve = 30% of total"
+}
