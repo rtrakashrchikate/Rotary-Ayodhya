@@ -9,11 +9,11 @@ import {
 } from "remotion";
 
 const FPS = 24;
-const s = (sec: number) => Math.round(sec * FPS);
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const s = (sec: number) => Math.round(sec * FPS);
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const P = "t45/";
 const BAR = 199; // letterbox bars: 1920 - 1522 = 398
-const fontCss = `
+export const fontCss = `
 @font-face{font-family:Cinzel;font-weight:400;src:url(${staticFile("fonts/cinzel-latin-400-normal.woff2")})}
 @font-face{font-family:Cinzel;font-weight:700;src:url(${staticFile("fonts/cinzel-latin-700-normal.woff2")})}
 @font-face{font-family:Cinzel;font-weight:900;src:url(${staticFile("fonts/cinzel-latin-900-normal.woff2")})}
@@ -21,8 +21,8 @@ const fontCss = `
 @font-face{font-family:Tiro;src:url(${staticFile("fonts/TiroDevanagariMarathi-Regular.ttf")})}`;
 
 // molten gold: dark bronze, bright highlight band, pale gold
-const GOLD_FILL = "linear-gradient(100deg, #6b4513 0%, #b7802a 22%, #f7e3a1 38%, #fff8e1 44%, #e9bd5c 52%, #a86f1e 70%, #f2d27c 86%, #7a4f16 100%)";
-const goldText = (f: number, speed = 1): React.CSSProperties => ({
+export const GOLD_FILL = "linear-gradient(100deg, #6b4513 0%, #b7802a 22%, #f7e3a1 38%, #fff8e1 44%, #e9bd5c 52%, #a86f1e 70%, #f2d27c 86%, #7a4f16 100%)";
+export const goldText = (f: number, speed = 1): React.CSSProperties => ({
   backgroundImage: GOLD_FILL, backgroundSize: "300% 100%",
   backgroundPosition: `${100 - ((f * 1.6 * speed) % 200)}% 50%`,
   WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextFillColor: "transparent",
@@ -48,7 +48,7 @@ const Shot: React.FC<{ src: string; len: number; zoom?: [number, number]; x?: [n
 };
 
 // ------------------------------------------------------------------ effects
-const Embers: React.FC<{ n?: number; strength?: number }> = ({ n = 60, strength = 1 }) => {
+export const Embers: React.FC<{ n?: number; strength?: number }> = ({ n = 60, strength = 1 }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen" }}>
@@ -67,7 +67,7 @@ const Embers: React.FC<{ n?: number; strength?: number }> = ({ n = 60, strength 
 };
 
 // anamorphic lens flare streak across a reveal
-const Flare: React.FC<{ y: number; at?: number; len?: number }> = ({ y, at = 0, len = 1.4 }) => {
+export const Flare: React.FC<{ y: number; at?: number; len?: number }> = ({ y, at = 0, len = 1.4 }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [s(at), s(at + 0.25), s(at + len)], [0, 1, 0], clamp);
   const w = interpolate(f, [s(at), s(at + len)], [200, 1400], clamp);
@@ -82,13 +82,13 @@ const Flare: React.FC<{ y: number; at?: number; len?: number }> = ({ y, at = 0, 
   );
 };
 
-const Flash: React.FC<{ len?: number; color?: string }> = ({ len = 0.35, color = "#fff4dc" }) => {
+export const Flash: React.FC<{ len?: number; color?: string }> = ({ len = 0.35, color = "#fff4dc" }) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ background: color, opacity: interpolate(f, [0, s(len)], [0.9, 0], clamp) }} />;
 };
 
 // a line of text that burns in letter by letter out of blur, carries a travelling gold sheen, then dissolves
-const CineText: React.FC<{
+export const CineText: React.FC<{
   text: string; len: number; y: number; size?: number; font?: "cinzel" | "deco" | "tiro"; track?: number;
   weight?: number; stagger?: number; flare?: boolean;
 }> = ({ text, len, y, size = 92, font = "cinzel", track = 0.12, weight = 700, stagger = 0.045, flare = true }) => {
