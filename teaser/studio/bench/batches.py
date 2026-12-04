@@ -57,7 +57,16 @@ b1 = [
          "Place this same man, with identical hair, costume, bow and quiver, walking away from camera along a misty "
          "riverbank with tall reeds at dawn. His face is not visible. No text, no logos, photoreal.", 617),
     # priority subjects
-    z("z-eye-macro-2", "k-eye-macro-b", 621),
+    # smoke-test lesson: Z-Image painted a living eye into the gold; ask for an all-gold carved eye, then bring it
+    # to life by a composition-locked edit, giving a first/last-frame pair for the Awakening
+    {"id": "z-eye-gold", "app": "z-image", "values": {"prompt": STYLE + "Extreme macro of one carved eye on a colossal "
+     "antique repoussé gold relief sculpture: the eyeball, iris and lids are all hammered gold metal with no paint and no "
+     "colour, calm almond-shaped eye with a long lid line, visible tool marks, fire-gilt patina, dark recesses, a single "
+     "tiny diya flame reflected on the gold, black void around. No text, no logos.", "width": 768, "height": 1280,
+     "steps": 8, "seed": 621}},
+    edit("e-eye-living", "z-eye-gold",
+         "Bring the eye to life: the gold eyeball and iris become a living human eye with a dark brown iris and a moist "
+         "surface reflecting a small diya flame, the gold lids and surrounding face stay gold metal." + KEEP, 622),
     z("z-wall-1", "k-relief-wall-a", 631), z("z-wall-2", "k-relief-wall-b", 632),
     z("z-sarayu-gold", "k-sarayu-gold", 641),
     z("z-ayodhya-1", "k-ayodhya-a", 651), z("z-ayodhya-2", "k-ayodhya-b", 652),

@@ -79,14 +79,25 @@
    }
   },
   {
-   "id": "z-eye-macro-2",
+   "id": "z-eye-gold",
    "app": "z-image",
    "values": {
-    "prompt": "Cinematic film still shot on large-format 70mm film, warm amber and brown tones, vertical frame. Extreme macro of a single carved eye on a colossal antique repoussé gold relief of Shri Ram, hand-beaten gold with visible tool marks, fire-gilt patina, darkened recesses and worn high points, a calm compassionate almond-shaped eye with a long lid line, a single tiny diya flame reflected in the metal, black void around No text, no letters, no logos, no watermark. Photoreal live-action cinema still, natural skin texture, real materials, no CGI look, no plastic or wax surfaces.",
+    "prompt": "Cinematic film still shot on large-format 70mm film, warm amber and brown tones, vertical frame. Extreme macro of one carved eye on a colossal antique repoussé gold relief sculpture: the eyeball, iris and lids are all hammered gold metal with no paint and no colour, calm almond-shaped eye with a long lid line, visible tool marks, fire-gilt patina, dark recesses, a single tiny diya flame reflected on the gold, black void around. No text, no logos.",
     "width": 768,
     "height": 1280,
     "steps": 8,
     "seed": 621
+   }
+  },
+  {
+   "id": "e-eye-living",
+   "app": "qwen-edit",
+   "values": {
+    "image": "@case:z-eye-gold",
+    "prompt": "Bring the eye to life: the gold eyeball and iris become a living human eye with a dark brown iris and a moist surface reflecting a small diya flame, the gold lids and surrounding face stay gold metal. Keep exactly the same composition, framing, camera angle, pose and lighting. No text, no logos, photoreal.",
+    "enable_lightning_lora": true,
+    "steps_fast": 4,
+    "seed": 622
    }
   },
   {
