@@ -1,6 +1,6 @@
 import {AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame} from 'remotion';
 import {Ornament} from './Ornament';
-import {CREAM, GOLD, cinzel, goldText, rozha, tiro} from './theme';
+import {CREAM, GOLD, amita, cinzel, eczar, goldText} from './theme';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -50,7 +50,8 @@ export const Hook: React.FC<{dur: number}> = ({dur}) => {
         name="Hook line"
         style={{
           ...goldText,
-          fontFamily: rozha,
+          fontFamily: eczar,
+          fontWeight: 800,
           fontSize: 118,
           lineHeight: 1.25,
           marginTop: 620,
@@ -100,6 +101,7 @@ export const Presents: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 40,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 52,
           letterSpacing: 14,
           color: GOLD,
@@ -121,7 +123,8 @@ export const Epic: React.FC<{dur: number}> = ({dur}) => {
         name="Epic line"
         style={{
           ...goldText,
-          fontFamily: rozha,
+          fontFamily: eczar,
+          fontWeight: 800,
           fontSize: 112,
           lineHeight: 1.3,
           opacity: interpolate(frame, [4, 24], [0, 1], clamp),
@@ -140,6 +143,7 @@ export const Epic: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 56,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 44,
           lineHeight: 1.4,
           letterSpacing: 4,
@@ -173,7 +177,8 @@ export const TitleReveal: React.FC<{dur: number}> = ({dur}) => {
         name="Ayodhya title"
         style={{
           ...goldText,
-          fontFamily: rozha,
+          fontFamily: amita,
+          fontWeight: 700,
           fontSize: 260,
           lineHeight: 1.35,
           paddingTop: 20,
@@ -191,7 +196,8 @@ export const TitleReveal: React.FC<{dur: number}> = ({dur}) => {
         name="Ek mahanatya"
         style={{
           marginTop: 36,
-          fontFamily: tiro,
+          fontFamily: eczar,
+          fontWeight: 800,
           fontSize: 84,
           color: CREAM,
           textShadow: '0 0 24px rgba(233,196,106,0.5)',
@@ -206,6 +212,7 @@ export const TitleReveal: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 30,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 46,
           letterSpacing: 12,
           color: GOLD,
@@ -227,7 +234,8 @@ export const Cause: React.FC<{dur: number}> = ({dur}) => {
         name="Cause line Marathi"
         style={{
           ...goldText,
-          fontFamily: rozha,
+          fontFamily: eczar,
+          fontWeight: 800,
           fontSize: 100,
           lineHeight: 1.35,
           opacity: interpolate(frame, [4, 22], [0, 1], clamp),
@@ -245,6 +253,7 @@ export const Cause: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 50,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 50,
           lineHeight: 1.4,
           letterSpacing: 3,
@@ -264,6 +273,7 @@ export const Cause: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 44,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 44,
           lineHeight: 1.6,
           letterSpacing: 4,
@@ -290,7 +300,8 @@ export const EndCard: React.FC<{dur: number}> = ({dur}) => {
         name="End title"
         style={{
           ...goldText,
-          fontFamily: rozha,
+          fontFamily: amita,
+          fontWeight: 700,
           fontSize: 170,
           lineHeight: 1.35,
           opacity: interpolate(frame, [0, 16], [0, 1], clamp),
@@ -323,6 +334,7 @@ export const EndCard: React.FC<{dur: number}> = ({dur}) => {
         style={{
           marginTop: 50,
           fontFamily: cinzel,
+          fontWeight: 700,
           fontSize: 50,
           lineHeight: 1.4,
           letterSpacing: 3,
@@ -343,8 +355,9 @@ export const EndCard: React.FC<{dur: number}> = ({dur}) => {
           borderRadius: 18,
           fontFamily: cinzel,
           fontWeight: 700,
-          fontSize: 52,
-          letterSpacing: 4,
+          fontSize: 44,
+          letterSpacing: 2,
+          whiteSpace: 'nowrap',
           color: '#1a0605',
           background: 'linear-gradient(100deg, #c98b2a, #f5d77f, #c98b2a)',
           boxShadow: '0 0 40px rgba(233,196,106,0.5)',
